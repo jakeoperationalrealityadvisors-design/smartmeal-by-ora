@@ -76,6 +76,11 @@ class RecipeIngredient(BaseModel):
     quantity: float
     unit: str
 
+class RecipeStep(BaseModel):
+    step_number: int
+    instruction: str
+    timer_seconds: Optional[int] = None  # Optional timer for this step
+
 class Recipe(BaseModel):
     recipe_id: str = Field(default_factory=lambda: f"recipe_{uuid.uuid4().hex[:12]}")
     title: str
@@ -92,7 +97,8 @@ class Recipe(BaseModel):
     meal_type: Optional[str] = None  # e.g., "breakfast", "lunch", "dinner", "snack"
     item_type: Optional[str] = None  # e.g., "main course", "side dish", "appetizer", "dessert"
     diet_tags: List[str] = []
-    instructions: List[str]
+    instructions: List[str]  # Legacy support
+    steps: List[RecipeStep] = []  # New step-by-step with timers
     ingredients: List[RecipeIngredient]
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
@@ -1220,6 +1226,139 @@ async def get_ingredient_aliases():
 async def health_check():
     """Health check endpoint"""
     return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
+
+# ==================== DASHBOARD SUMMARY ====================
+
+@api_router.get("/dashboard/summary")
+async def get_dashboard_summary(user: User = Depends(get_current_user)):
+    """Get dashboard summary with today's meals and quick stats"""
+    household_id = await get_user_household(user)
+    
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    week_start = datetime.now(timezone.utc)
+    week_start = week_start - timedelta(days=week_start.weekday())
+    week_start_str = week_start.strftime("%Y-%m-%d")
+    week_end = week_start + timedelta(days=7)
+    week_end_str = week_end.strftime("%Y-%m-%d")
+    
+    # Today's meals
+    today_meals = []
+    if household_id:
+        today_plans = await db.meal_plans.find({
+            "household_id": household_id,
+            "date": today
+        }, {"_id": 0}).to_list(10)
+        
+        for mp in today_plans:
+            recipe = await db.recipes.find_one(
+                {"recipe_id": mp["recipe_id"]},
+                {"_id": 0, "title": 1, "image_url": 1, "prep_time": 1, "cook_time": 1, "recipe_id": 1}
+            )
+            if recipe:
+                today_meals.append({
+                    "meal_plan_id": mp["meal_plan_id"],
+                    "meal_type": mp.get("meal_type", "dinner"),
+                    "recipe": recipe
+                })
+    
+    # Week stats
+    week_meal_count = 0
+    if household_id:
+        week_meal_count = await db.meal_plans.count_documents({
+            "household_id": household_id,
+            "date": {"$gte": week_start_str, "$lt": week_end_str}
+        })
+    
+    # Pantry count
+    pantry_count = 0
+    if household_id:
+        pantry_count = await db.pantry_items.count_documents({"household_id": household_id})
+    
+    # Grocery list items
+    grocery_items = []
+    if household_id:
+        grocery_list = await db.grocery_lists.find_one(
+            {"household_id": household_id, "week_start": week_start_str},
+            {"_id": 0}
+        )
+        if grocery_list:
+            grocery_items = grocery_list.get("items", [])[:5]  # Top 5 items
+    
+    # Total recipes
+    total_recipes = await db.recipes.count_documents({})
+    
+    return {
+        "today_meals": today_meals,
+        "week_meal_count": week_meal_count,
+        "pantry_count": pantry_count,
+        "grocery_items": grocery_items,
+        "total_recipes": total_recipes,
+        "today_date": today,
+        "week_start": week_start_str
+    }
+
+# ==================== COOK MODE ENDPOINTS ====================
+
+@api_router.get("/recipes/{recipe_id}/cook-mode")
+async def get_cook_mode_data(recipe_id: str):
+    """Get recipe data optimized for cook mode"""
+    recipe = await db.recipes.find_one(
+        {"recipe_id": recipe_id},
+        {"_id": 0}
+    )
+    
+    if not recipe:
+        raise HTTPException(status_code=404, detail="Recipe not found")
+    
+    # Convert instructions to steps with optional timers if not already done
+    steps = recipe.get("steps", [])
+    if not steps and recipe.get("instructions"):
+        steps = []
+        for i, instruction in enumerate(recipe["instructions"]):
+            timer = None
+            # Extract timer from instruction text (e.g., "Cook for 8 minutes")
+            timer_match = re.search(r'(\d+)\s*(minute|min|second|sec|hour|hr)', instruction.lower())
+            if timer_match:
+                value = int(timer_match.group(1))
+                unit = timer_match.group(2)
+                if 'hour' in unit or 'hr' in unit:
+                    timer = value * 3600
+                elif 'second' in unit or 'sec' in unit:
+                    timer = value
+                else:  # minutes
+                    timer = value * 60
+            
+            steps.append({
+                "step_number": i + 1,
+                "instruction": instruction,
+                "timer_seconds": timer
+            })
+    
+    # Get substitutions
+    substitutions = []
+    for ing in recipe.get("ingredients", []):
+        sub = await db.ingredient_substitutions.find_one(
+            {"original": {"$regex": ing["ingredient_name"], "$options": "i"}},
+            {"_id": 0}
+        )
+        if sub:
+            substitutions.append({
+                "original": ing["ingredient_name"],
+                "substitutes": sub["substitutes"]
+            })
+    
+    return {
+        "recipe_id": recipe["recipe_id"],
+        "title": recipe["title"],
+        "image_url": recipe.get("image_url"),
+        "prep_time": recipe["prep_time"],
+        "cook_time": recipe["cook_time"],
+        "servings": recipe["servings"],
+        "ingredients": recipe["ingredients"],
+        "steps": steps,
+        "total_steps": len(steps),
+        "substitutions": substitutions
+    }
 
 # Include the router in the main app
 app.include_router(api_router)

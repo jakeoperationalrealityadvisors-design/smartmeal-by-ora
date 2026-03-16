@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Layout from '../components/Layout';
 import { useAuth } from '../context/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
+import { Badge } from '../components/ui/badge';
 import { 
   ChefHat, 
   Calendar, 
@@ -13,17 +14,25 @@ import {
   Clock,
   Users,
   TrendingUp,
-  Plus
+  Plus,
+  PlayCircle,
+  Utensils,
+  Sparkles
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { BallButton } from '../components/FAB';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
 const Dashboard = () => {
   const { user, household, createHousehold } = useAuth();
+  const navigate = useNavigate();
   const [recentRecipes, setRecentRecipes] = useState([]);
+  const [todayMeals, setTodayMeals] = useState([]);
   const [mealPlanCount, setMealPlanCount] = useState(0);
   const [pantryCount, setPantryCount] = useState(0);
+  const [groceryItems, setGroceryItems] = useState([]);
+  const [totalRecipes, setTotalRecipes] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -32,6 +41,19 @@ const Dashboard = () => {
 
   const fetchDashboardData = async () => {
     try {
+      // Fetch dashboard summary
+      const summaryRes = await fetch(`${API}/dashboard/summary`, {
+        credentials: 'include'
+      });
+      if (summaryRes.ok) {
+        const data = await summaryRes.json();
+        setTodayMeals(data.today_meals || []);
+        setMealPlanCount(data.week_meal_count || 0);
+        setPantryCount(data.pantry_count || 0);
+        setGroceryItems(data.grocery_items || []);
+        setTotalRecipes(data.total_recipes || 180);
+      }
+
       // Fetch recent recipes
       const recipesRes = await fetch(`${API}/recipes?limit=4`, {
         credentials: 'include'
@@ -39,28 +61,6 @@ const Dashboard = () => {
       if (recipesRes.ok) {
         const data = await recipesRes.json();
         setRecentRecipes(data.recipes || []);
-      }
-
-      // Fetch meal plans
-      const today = new Date();
-      const weekStart = new Date(today);
-      weekStart.setDate(today.getDate() - today.getDay());
-      
-      const mpRes = await fetch(`${API}/meal-plans?week_start=${weekStart.toISOString().split('T')[0]}`, {
-        credentials: 'include'
-      });
-      if (mpRes.ok) {
-        const data = await mpRes.json();
-        setMealPlanCount(data.meal_plans?.length || 0);
-      }
-
-      // Fetch pantry
-      const pantryRes = await fetch(`${API}/pantry`, {
-        credentials: 'include'
-      });
-      if (pantryRes.ok) {
-        const data = await pantryRes.json();
-        setPantryCount(data.items?.length || 0);
       }
     } catch (error) {
       console.error('Dashboard fetch error:', error);
@@ -79,18 +79,11 @@ const Dashboard = () => {
     }
   };
 
-  const quickActions = [
-    { label: 'Browse Recipes', icon: ChefHat, path: '/recipes', color: 'bg-[#4A6C47]' },
-    { label: 'Plan Meals', icon: Calendar, path: '/meal-planner', color: 'bg-[#E67E22]' },
-    { label: 'Grocery List', icon: ShoppingCart, path: '/grocery-list', color: 'bg-blue-500' },
-    { label: 'My Pantry', icon: Package, path: '/pantry', color: 'bg-purple-500' },
-  ];
-
   return (
     <Layout>
       <div className="max-w-7xl mx-auto px-4 md:px-8 animate-fade-in">
         {/* Welcome Section */}
-        <div className="mb-8">
+        <div className="mb-6">
           <h1 
             className="text-3xl md:text-4xl mb-2"
             style={{ fontFamily: 'Playfair Display, serif' }}
@@ -105,7 +98,7 @@ const Dashboard = () => {
 
         {/* Household Setup Card */}
         {!household && (
-          <Card className="mb-8 border-[#E67E22] bg-[#E67E22]/5" data-testid="household-setup-card">
+          <Card className="mb-6 border-[#E67E22] bg-[#E67E22]/5" data-testid="household-setup-card">
             <CardContent className="flex flex-col md:flex-row items-center justify-between gap-4 py-6">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-[#E67E22]/20 rounded-full flex items-center justify-center">
@@ -130,66 +123,134 @@ const Dashboard = () => {
           </Card>
         )}
 
-        {/* Quick Actions */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          {quickActions.map((action, index) => {
-            const Icon = action.icon;
-            return (
-              <Link 
-                key={index} 
-                to={action.path}
-                data-testid={`quick-action-${action.label.toLowerCase().replace(' ', '-')}`}
-              >
-                <Card className="hover:shadow-md transition-all hover:-translate-y-1 cursor-pointer h-full">
-                  <CardContent className="flex flex-col items-center justify-center py-6 text-center">
-                    <div className={`w-12 h-12 ${action.color} rounded-xl flex items-center justify-center mb-3`}>
-                      <Icon className="w-6 h-6 text-white" />
-                    </div>
-                    <span className="font-medium text-sm">{action.label}</span>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
-        </div>
+        {/* What's For Dinner Tonight - Hero Section */}
+        <Card className="mb-6 overflow-hidden bg-gradient-to-r from-[#4A6C47] to-[#3A5538] text-white" data-testid="whats-for-dinner">
+          <CardContent className="p-6">
+            <div className="flex flex-col md:flex-row items-center gap-6">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-2">
+                  <Sparkles className="w-5 h-5" />
+                  <span className="text-sm font-medium opacity-90">What's For Dinner Tonight?</span>
+                </div>
+                {todayMeals.length > 0 ? (
+                  <div className="space-y-3">
+                    {todayMeals.map((meal, index) => (
+                      <div key={index} className="flex items-center gap-4 bg-white/10 rounded-xl p-3">
+                        <img 
+                          src={meal.recipe.image_url} 
+                          alt={meal.recipe.title}
+                          className="w-16 h-16 rounded-lg object-cover"
+                        />
+                        <div className="flex-1">
+                          <h3 className="font-semibold">{meal.recipe.title}</h3>
+                          <div className="flex items-center gap-2 text-sm opacity-80">
+                            <Clock className="w-4 h-4" />
+                            <span>{meal.recipe.prep_time + meal.recipe.cook_time} min</span>
+                          </div>
+                        </div>
+                        <Button
+                          onClick={() => navigate(`/recipes/${meal.recipe.recipe_id}/cook`)}
+                          className="bg-white/20 hover:bg-white/30 rounded-full"
+                          size="sm"
+                          data-testid={`start-cooking-${index}`}
+                        >
+                          <PlayCircle className="w-4 h-4 mr-1" />
+                          Cook
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div>
+                    <h2 className="text-2xl font-semibold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+                      No meals planned for today
+                    </h2>
+                    <p className="opacity-80 mb-4">Browse recipes and add something delicious!</p>
+                    <Button 
+                      onClick={() => navigate('/recipes')}
+                      className="bg-white text-[#4A6C47] hover:bg-white/90"
+                      data-testid="browse-recipes-cta"
+                    >
+                      <ChefHat className="w-4 h-4 mr-2" />
+                      Browse Recipes
+                    </Button>
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <BallButton
+                    icon={Utensils}
+                    variant="cooking"
+                    size="lg"
+                    onClick={() => todayMeals[0] && navigate(`/recipes/${todayMeals[0].recipe.recipe_id}/cook`)}
+                    data-testid="ball-btn-cook"
+                    className={todayMeals.length === 0 ? 'opacity-50 pointer-events-none' : ''}
+                  />
+                  <span className="text-sm font-medium hidden md:inline">Start Cooking</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <BallButton
+                    icon={ShoppingCart}
+                    variant="outline"
+                    size="lg"
+                    onClick={() => navigate('/grocery-list')}
+                    data-testid="ball-btn-grocery"
+                    className="!bg-white/20 !border-white/30 !text-white hover:!bg-white/30"
+                  />
+                  <span className="text-sm font-medium hidden md:inline">Grocery List</span>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card data-testid="stats-meals-planned">
-            <CardContent className="flex items-center gap-4 py-6">
-              <div className="w-12 h-12 bg-[#4A6C47]/10 rounded-xl flex items-center justify-center">
-                <Calendar className="w-6 h-6 text-[#4A6C47]" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{mealPlanCount}</p>
-                <p className="text-sm text-muted-foreground">Meals planned this week</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card data-testid="stats-pantry-items">
-            <CardContent className="flex items-center gap-4 py-6">
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                <Package className="w-6 h-6 text-purple-600" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">{pantryCount}</p>
-                <p className="text-sm text-muted-foreground">Pantry items tracked</p>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card data-testid="stats-recipes">
-            <CardContent className="flex items-center gap-4 py-6">
-              <div className="w-12 h-12 bg-[#E67E22]/10 rounded-xl flex items-center justify-center">
-                <TrendingUp className="w-6 h-6 text-[#E67E22]" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold">200+</p>
-                <p className="text-sm text-muted-foreground">Recipes available</p>
-              </div>
-            </CardContent>
-          </Card>
+        {/* Quick Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <Link to="/recipes" data-testid="stat-recipes">
+            <Card className="hover:shadow-md transition-all hover:-translate-y-1 cursor-pointer h-full">
+              <CardContent className="flex flex-col items-center justify-center py-5 text-center">
+                <div className="w-12 h-12 bg-[#4A6C47] rounded-xl flex items-center justify-center mb-2">
+                  <ChefHat className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold text-[#4A6C47]">{totalRecipes}</span>
+                <span className="text-xs text-muted-foreground">Recipes</span>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/meal-planner" data-testid="stat-meals">
+            <Card className="hover:shadow-md transition-all hover:-translate-y-1 cursor-pointer h-full">
+              <CardContent className="flex flex-col items-center justify-center py-5 text-center">
+                <div className="w-12 h-12 bg-[#E67E22] rounded-xl flex items-center justify-center mb-2">
+                  <Calendar className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold text-[#E67E22]">{mealPlanCount}</span>
+                <span className="text-xs text-muted-foreground">This Week</span>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/pantry" data-testid="stat-pantry">
+            <Card className="hover:shadow-md transition-all hover:-translate-y-1 cursor-pointer h-full">
+              <CardContent className="flex flex-col items-center justify-center py-5 text-center">
+                <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mb-2">
+                  <Package className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold text-purple-500">{pantryCount}</span>
+                <span className="text-xs text-muted-foreground">Pantry Items</span>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/grocery-list" data-testid="stat-grocery">
+            <Card className="hover:shadow-md transition-all hover:-translate-y-1 cursor-pointer h-full">
+              <CardContent className="flex flex-col items-center justify-center py-5 text-center">
+                <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-2">
+                  <ShoppingCart className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold text-blue-500">{groceryItems.length}</span>
+                <span className="text-xs text-muted-foreground">Grocery Items</span>
+              </CardContent>
+            </Card>
+          </Link>
         </div>
 
         {/* Recent Recipes */}

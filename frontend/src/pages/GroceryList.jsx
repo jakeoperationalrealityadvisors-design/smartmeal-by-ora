@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Layout from '../components/Layout';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
@@ -11,12 +11,100 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Package
+  Package,
+  Trash2,
+  CheckCircle2
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { format, startOfWeek } from 'date-fns';
+import { FAB } from '../components/FAB';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
+
+// Swipeable List Item Component
+const SwipeableItem = ({ item, onComplete, onDelete, isCompleted }) => {
+  const itemRef = useRef(null);
+  const startX = useRef(0);
+  const currentX = useRef(0);
+  const [swiping, setSwiping] = useState(false);
+  const [swipeDirection, setSwipeDirection] = useState(null);
+  const [translateX, setTranslateX] = useState(0);
+
+  const handleTouchStart = (e) => {
+    startX.current = e.touches[0].clientX;
+    setSwiping(true);
+  };
+
+  const handleTouchMove = (e) => {
+    if (!swiping) return;
+    currentX.current = e.touches[0].clientX;
+    const diff = currentX.current - startX.current;
+    
+    // Limit swipe distance
+    const limitedDiff = Math.max(-120, Math.min(120, diff));
+    setTranslateX(limitedDiff);
+    
+    if (diff > 30) {
+      setSwipeDirection('right');
+    } else if (diff < -30) {
+      setSwipeDirection('left');
+    } else {
+      setSwipeDirection(null);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (translateX > 80) {
+      onComplete?.();
+    } else if (translateX < -80) {
+      onDelete?.();
+    }
+    
+    setSwiping(false);
+    setSwipeDirection(null);
+    setTranslateX(0);
+  };
+
+  return (
+    <div className="relative overflow-hidden rounded-lg mb-2">
+      {/* Background actions */}
+      <div className="absolute inset-0 flex">
+        <div className={`flex-1 bg-green-500 flex items-center justify-start pl-4 transition-opacity ${swipeDirection === 'right' ? 'opacity-100' : 'opacity-50'}`}>
+          <CheckCircle2 className="w-6 h-6 text-white" />
+          <span className="ml-2 text-white font-medium">Complete</span>
+        </div>
+        <div className={`flex-1 bg-red-500 flex items-center justify-end pr-4 transition-opacity ${swipeDirection === 'left' ? 'opacity-100' : 'opacity-50'}`}>
+          <span className="mr-2 text-white font-medium">Delete</span>
+          <Trash2 className="w-6 h-6 text-white" />
+        </div>
+      </div>
+      
+      {/* Foreground item */}
+      <div
+        ref={itemRef}
+        className={`relative bg-white p-3 flex items-center gap-3 transition-transform ${swiping ? '' : 'transition-all duration-300'} ${isCompleted ? 'opacity-50' : ''}`}
+        style={{ transform: `translateX(${translateX}px)` }}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        <Checkbox
+          checked={isCompleted}
+          onCheckedChange={() => onComplete?.()}
+          className="data-[state=checked]:bg-[#4A6C47] data-[state=checked]:border-[#4A6C47]"
+        />
+        <div className="flex-1">
+          <span className={`font-medium ${isCompleted ? 'line-through text-muted-foreground' : ''}`}>
+            {item.ingredient_name}
+          </span>
+          <p className="text-sm text-muted-foreground">
+            {item.quantity} {item.unit}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const GroceryList = () => {
   const [groceryList, setGroceryList] = useState(null);
@@ -24,6 +112,7 @@ const GroceryList = () => {
   const [generating, setGenerating] = useState(false);
   const [pushingToSmartShop, setPushingToSmartShop] = useState(false);
   const [expandedSections, setExpandedSections] = useState({});
+  const [completedItems, setCompletedItems] = useState(new Set());
 
   const currentWeekStart = format(
     startOfWeek(new Date(), { weekStartsOn: 0 }),
@@ -33,6 +122,28 @@ const GroceryList = () => {
   useEffect(() => {
     fetchGroceryList();
   }, []);
+
+  const toggleItemComplete = (itemKey) => {
+    setCompletedItems(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(itemKey)) {
+        newSet.delete(itemKey);
+      } else {
+        newSet.add(itemKey);
+      }
+      return newSet;
+    });
+  };
+
+  const deleteItem = (itemKey, itemName) => {
+    setGroceryList(prev => ({
+      ...prev,
+      items: prev.items.filter(item => 
+        `${item.ingredient_name}-${item.section}` !== itemKey
+      )
+    }));
+    toast.success(`Removed ${itemName} from list`);
+  };
 
   const fetchGroceryList = async () => {
     setLoading(true);
@@ -291,33 +402,32 @@ const GroceryList = () => {
                   </CardHeader>
                   
                   {isExpanded && (
-                    <CardContent className="pt-0">
-                      <ul className="space-y-1">
-                        {items.map((item) => (
-                          <li 
-                            key={item.item_id}
-                            className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
-                              item.checked ? 'bg-gray-50' : 'hover:bg-gray-50'
-                            }`}
-                            data-testid={`grocery-item-${item.item_id}`}
-                          >
-                            <Checkbox
-                              checked={item.checked}
-                              onCheckedChange={(checked) => handleToggleItem(item.item_id, checked)}
-                              data-testid={`checkbox-${item.item_id}`}
+                    <CardContent className="pt-0 pb-2">
+                      {/* Mobile swipe hint */}
+                      <p className="text-xs text-muted-foreground mb-3 md:hidden text-center">
+                        Swipe right to complete, left to delete
+                      </p>
+                      <div className="space-y-0">
+                        {items.map((item) => {
+                          const itemKey = `${item.ingredient_name}-${section}`;
+                          const isCompleted = item.checked || completedItems.has(itemKey);
+                          
+                          return (
+                            <SwipeableItem
+                              key={item.item_id || itemKey}
+                              item={item}
+                              isCompleted={isCompleted}
+                              onComplete={() => {
+                                toggleItemComplete(itemKey);
+                                if (item.item_id) {
+                                  handleToggleItem(item.item_id, !isCompleted);
+                                }
+                              }}
+                              onDelete={() => deleteItem(itemKey, item.ingredient_name)}
                             />
-                            <span className={`flex-1 ${item.checked ? 'line-through text-muted-foreground' : ''}`}>
-                              {item.ingredient_name}
-                            </span>
-                            <span className="text-sm text-muted-foreground whitespace-nowrap">
-                              {item.quantity} {item.unit}
-                            </span>
-                            {item.checked && (
-                              <Check className="w-4 h-4 text-[#4A6C47]" />
-                            )}
-                          </li>
-                        ))}
-                      </ul>
+                          );
+                        })}
+                      </div>
                     </CardContent>
                   )}
                 </Card>
@@ -325,6 +435,11 @@ const GroceryList = () => {
             })}
           </div>
         )}
+
+        {/* Help text for desktop */}
+        <div className="hidden md:block text-center text-sm text-muted-foreground mt-6">
+          Click checkboxes to mark items as complete
+        </div>
       </div>
     </Layout>
   );

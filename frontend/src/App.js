@@ -7,6 +7,7 @@ import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
 import RecipeExplorer from "./pages/RecipeExplorer";
 import RecipeDetail from "./pages/RecipeDetail";
+import CookMode from "./pages/CookMode";
 import MealPlanner from "./pages/MealPlanner";
 import GroceryList from "./pages/GroceryList";
 import Pantry from "./pages/Pantry";
@@ -69,6 +70,9 @@ function AppRouter() {
       } />
       <Route path="/recipes/:recipeId" element={
         <ProtectedRoute><RecipeDetail /></ProtectedRoute>
+      } />
+      <Route path="/recipes/:recipeId/cook" element={
+        <ProtectedRoute><CookMode /></ProtectedRoute>
       } />
       <Route path="/meal-planner" element={
         <ProtectedRoute><MealPlanner /></ProtectedRoute>

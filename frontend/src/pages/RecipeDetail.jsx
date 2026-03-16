@@ -28,10 +28,12 @@ import {
   ShoppingCart,
   Repeat,
   Check,
-  Loader2
+  Loader2,
+  PlayCircle
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { BallButton } from '../components/FAB';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
@@ -223,6 +225,17 @@ const RecipeDetail = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-3 mb-8">
+          {/* Start Cooking Ball Button - Primary CTA */}
+          <Button 
+            size="lg" 
+            onClick={() => navigate(`/recipes/${recipeId}/cook`)}
+            className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white rounded-full"
+            data-testid="start-cooking-btn"
+          >
+            <PlayCircle className="w-5 h-5 mr-2" />
+            Start Cooking
+          </Button>
+
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
               <Button 
