@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "@/index.css";
-import App from "@/App";
+import "./index.css";
+import App from "./App.jsx";
 
 // Register Service Worker for PWA/Offline support
 if ('serviceWorker' in navigator) {
@@ -9,10 +9,10 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker
       .register('/sw.js')
       .then((registration) => {
-        console.log('ServiceWorker registered:', registration.scope);
+        // ServiceWorker registered
       })
       .catch((error) => {
-        console.log('ServiceWorker registration failed:', error);
+        // ServiceWorker registration failed
       });
   });
 }
