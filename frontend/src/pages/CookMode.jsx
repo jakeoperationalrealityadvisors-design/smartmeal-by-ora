@@ -111,7 +111,7 @@ const CookMode = () => {
         wakeLockRef.current = await navigator.wakeLock.request('screen');
       }
     } catch (err) {
-      console.log('Wake lock not supported or denied');
+      // console.log('Wake lock not supported or denied');
     }
   };
 

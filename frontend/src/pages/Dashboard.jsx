@@ -140,6 +140,7 @@ const Dashboard = () => {
                           src={meal.recipe.image_url} 
                           alt={meal.recipe.title}
                           className="w-16 h-16 rounded-lg object-cover"
+                          loading="lazy"
                         />
                         <div className="flex-1">
                           <h3 className="font-semibold">{meal.recipe.title}</h3>
@@ -291,6 +292,7 @@ const Dashboard = () => {
                         src={recipe.image_url}
                         alt={recipe.title}
                         className="w-full h-36 object-cover"
+                        loading="lazy"
                       />
                       <div className="p-3">
                         <h3 className="font-medium text-sm line-clamp-1">{recipe.title}</h3>

@@ -1393,15 +1393,73 @@ async def get_cook_mode_data(recipe_id: str):
         "substitutions": substitutions
     }
 
+# ==================== CONSTANTS ====================
+MAX_QUERY_LIMIT = 100
+DEFAULT_PAGE_SIZE = 50
+SESSION_EXPIRY_DAYS = 7
+
+# ==================== RATE LIMITING ====================
+from collections import defaultdict
+import time
+
+class RateLimiter:
+    def __init__(self, requests_per_minute: int = 60):
+        self.requests_per_minute = requests_per_minute
+        self.requests = defaultdict(list)
+    
+    def is_allowed(self, client_id: str) -> bool:
+        now = time.time()
+        minute_ago = now - 60
+        
+        # Clean old requests
+        self.requests[client_id] = [
+            req_time for req_time in self.requests[client_id] 
+            if req_time > minute_ago
+        ]
+        
+        # Check limit
+        if len(self.requests[client_id]) >= self.requests_per_minute:
+            return False
+        
+        self.requests[client_id].append(now)
+        return True
+
+rate_limiter = RateLimiter(requests_per_minute=120)
+
+@app.middleware("http")
+async def rate_limit_middleware(request: Request, call_next):
+    # Skip rate limiting for health check
+    if request.url.path == "/api/health":
+        return await call_next(request)
+    
+    # Get client identifier (IP or user)
+    client_id = request.client.host if request.client else "unknown"
+    
+    if not rate_limiter.is_allowed(client_id):
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Too many requests. Please try again later."}
+        )
+    
+    return await call_next(request)
+
 # Include the router in the main app
 app.include_router(api_router)
+
+# CORS Configuration - Restrict origins in production
+# Note: allow_origin_regex handles dynamic subdomains, explicit origins for known domains
+ALLOWED_ORIGINS = [
+    "https://smart-grocery-hub-4.preview.emergentagent.com",
+    "http://localhost:3000",  # For local development
+]
 
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "Cookie", "X-Requested-With"],
+    allow_origin_regex=r"https://.*\.emergentagent\.com",  # Allow all emergentagent subdomains
 )
 
 @app.on_event("shutdown")

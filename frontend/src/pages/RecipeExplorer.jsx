@@ -337,6 +337,7 @@ const RecipeExplorer = () => {
                       src={recipe.image_url}
                       alt={recipe.title}
                       className="w-full h-48 object-cover"
+                      loading="lazy"
                     />
                     <Badge 
                       className="absolute top-3 right-3 bg-white/90 text-foreground"
