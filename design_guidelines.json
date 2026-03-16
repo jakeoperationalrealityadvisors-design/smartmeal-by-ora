@@ -1,0 +1,165 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "SmartMeal",
+      "tone": "Organized, Fresh, Efficient, Appetizing",
+      "core_values": ["Simplicity", "Health", "Automation"],
+      "theme_strategy": "Light Mode Focus (Clean, Airy, Food-First)"
+    },
+    "typography": {
+      "headings": {
+        "family": "Playfair Display, serif",
+        "weights": ["400", "600", "700"],
+        "usage": "Use for Section Headers, Recipe Titles, and Hero Text to give an editorial 'cookbook' feel."
+      },
+      "body": {
+        "family": "Inter, sans-serif",
+        "weights": ["400", "500", "600"],
+        "usage": "Use for UI elements, ingredient lists, instructions, and navigation for maximum legibility."
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl tracking-tight leading-tight",
+        "h2": "text-3xl md:text-4xl tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed text-muted-foreground",
+        "caption": "text-sm text-muted-foreground tracking-wide uppercase"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Fresh Sage",
+          "hex": "#4A6C47",
+          "tailwind": "bg-[#4A6C47] text-white hover:bg-[#3A5538]"
+        },
+        "secondary": {
+          "name": "Warm Paper",
+          "hex": "#F9F8F6",
+          "tailwind": "bg-[#F9F8F6]"
+        },
+        "accent": {
+          "name": "Harvest Orange",
+          "hex": "#E67E22",
+          "tailwind": "text-[#E67E22] bg-[#E67E22]/10"
+        },
+        "neutral": {
+          "text_main": "#1A1A1A",
+          "text_muted": "#666666",
+          "border": "#E5E5E5"
+        }
+      },
+      "usage_rules": {
+        "backgrounds": "Use 'Warm Paper' (#F9F8F6) for the main app background to avoid clinical sterility. Use Pure White (#FFFFFF) for Cards to create depth.",
+        "text": "Never use pure black. Use #1A1A1A for headings and #4A5568 for body text.",
+        "interactive": "Primary buttons should be 'Fresh Sage'. Secondary actions can be outline buttons with 'Fresh Sage' text."
+      }
+    },
+    "layout": {
+      "grid_system": {
+        "dashboard": "Bento Grid: grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4",
+        "recipe_feed": "Masonry-style or Grid: grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      },
+      "spacing": {
+        "container_padding": "p-4 md:p-8",
+        "section_gap": "gap-8 md:gap-12",
+        "card_padding": "p-6"
+      },
+      "structure": {
+        "mobile_first": "Start with single column layouts. Expand to multi-column only on md+ screens.",
+        "max_width": "max-w-7xl mx-auto"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "rounded-full px-6 py-6 font-medium shadow-sm transition-transform hover:scale-105 active:scale-95",
+        "secondary": "rounded-full border border-input bg-background hover:bg-accent hover:text-accent-foreground px-6 py-6"
+      },
+      "cards": {
+        "style": "bg-white rounded-xl border border-border/40 shadow-sm hover:shadow-md transition-shadow duration-200",
+        "content_spacing": "p-5 space-y-3"
+      },
+      "inputs": {
+        "style": "rounded-lg border-gray-200 bg-white/50 focus:ring-2 focus:ring-[#4A6C47]/20 focus:border-[#4A6C47]"
+      },
+      "navigation": {
+        "mobile": "Bottom fixed tab bar with icons and labels. Clean white background with top border.",
+        "desktop": "Top sticky header with transparent-to-solid transition on scroll."
+      }
+    },
+    "visual_enhancers": {
+      "radius": "rounded-xl",
+      "shadows": "shadow-sm for cards, shadow-md for floating actions",
+      "textures": "Use subtle grain overlay on the 'Warm Paper' background if possible for organic feel.",
+      "icons": "Lucide React (default). Use thin strokes (1.5px) for elegance."
+    },
+    "motion": {
+      "reduced_motion": true,
+      "micro_interactions": "transition-all duration-200 ease-out",
+      "page_transitions": "Fade in: opacity-0 to opacity-100 duration-300",
+      "hover_effects": "Subtle lift (-translate-y-1) on recipe cards."
+    },
+    "accessibility": {
+      "contrast": "Ensure text is #1A1A1A on light backgrounds.",
+      "focus_states": "Visible focus ring with color #4A6C47",
+      "touch_targets": "Minimum 44px for all mobile interactions."
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_background": {
+        "url": "https://images.unsplash.com/photo-1543362905-bddfadc3d44f?auto=format&fit=crop&q=80",
+        "alt": "Fresh vegetables flat lay",
+        "usage": "Landing page hero background or section divider"
+      },
+      "recipe_card_1": {
+        "url": "https://images.unsplash.com/photo-1631880383152-f29099b0fd16?auto=format&fit=crop&q=80",
+        "alt": "Healthy bowl with vegetables",
+        "usage": "Featured recipe card"
+      },
+      "recipe_card_2": {
+        "url": "https://images.unsplash.com/photo-1697898108745-bd718dcf41b2?auto=format&fit=crop&q=80",
+        "alt": "Gourmet plate",
+        "usage": "Recipe list item"
+      },
+      "cooking_lifestyle": {
+        "url": "https://images.unsplash.com/photo-1734120582669-21e3cf15c23b?auto=format&fit=crop&q=80",
+        "alt": "Woman cooking in kitchen",
+        "usage": "About section or Community feature"
+      },
+      "pantry_organization": {
+        "url": "https://images.unsplash.com/photo-1592178036182-5400889dfc74?auto=format&fit=crop&q=80",
+        "alt": "Organized glass jars",
+        "usage": "Pantry tracker feature highlight"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "suggestions": ["ChefHat", "Utensils", "Calendar", "ShoppingCart", "Search", "Filter", "Heart", "Share2"]
+    }
+  },
+  "instructions_to_main_agent": {
+    "file_structure": {
+      "components": "Use .jsx extension for components in /src/components/ui/ and /src/components/",
+      "pages": "Use .jsx extension for pages in /src/pages/",
+      "utils": "Use .js extension for utility files"
+    },
+    "implementation_steps": [
+      "Step 1: Setup Tailwind config with the 'Fresh Sage' and 'Warm Paper' colors.",
+      "Step 2: Install necessary dependencies (lucide-react, framer-motion, date-fns).",
+      "Step 3: Build the Layout Wrapper (Sidebar/Navbar + Main Content Area).",
+      "Step 4: Implement the Dashboard with Bento Grid layout.",
+      "Step 5: Build Recipe Explorer with filters and masonry layout.",
+      "Step 6: Implement Meal Planner (Drag and drop optional for MVP, click-to-assign is fine).",
+      "Step 7: Build Grocery List with checklist functionality.",
+      "Step 8: Connect dummy data to all views for MVP demonstration."
+    ],
+    "critical_rules": [
+      "DO NOT use gradient text. Keep it clean and solid.",
+      "DO NOT use heavy scroll animations. Keep it performant.",
+      "Ensure all buttons have 'cursor-pointer'.",
+      "Use 'data-testid' on all interactive elements.",
+      "Mobile navigation must be bottom-fixed for ease of use."
+    ]
+  }
+}
