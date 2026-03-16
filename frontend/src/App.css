@@ -1,34 +1,212 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* SmartMeal App Styles */
+
+/* Hero section with image overlay */
+.hero-section {
+    position: relative;
+    overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Recipe grid masonry-like effect */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .recipe-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+@media (min-width: 1024px) {
+    .recipe-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Meal planner calendar grid */
+.meal-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .meal-calendar {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+/* Grocery list sections */
+.grocery-section {
+    border-left: 3px solid #4A6C47;
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Pantry item badges */
+.pantry-badge {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #F9F8F6;
+    border: 1px solid #E5E5E5;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+}
+
+/* Loading skeleton */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        #f0f0f0 25%,
+        #e0e0e0 50%,
+        #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Drag and drop styling for meal planner */
+.drop-zone {
+    border: 2px dashed transparent;
+    transition: all 0.2s ease;
+    min-height: 100px;
+}
+
+.drop-zone.drag-over {
+    border-color: #4A6C47;
+    background-color: rgba(74, 108, 71, 0.05);
+}
+
+/* Recipe image with aspect ratio */
+.recipe-image {
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+
+/* SmartShop button animation */
+.smartshop-btn {
+    background: linear-gradient(135deg, #E67E22 0%, #D35400 100%);
+    transition: all 0.3s ease;
+}
+
+.smartshop-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
+}
+
+/* Filter chips */
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1px solid #E5E5E5;
+    background: white;
+}
+
+.filter-chip:hover {
+    border-color: #4A6C47;
+}
+
+.filter-chip.active {
+    background: #4A6C47;
     color: white;
+    border-color: #4A6C47;
 }
 
-.App-link {
-    color: #61dafb;
+/* Toast notifications */
+.toast-success {
+    background: #4A6C47 !important;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.toast-error {
+    background: #E53E3E !important;
+}
+
+/* Sticky header transition */
+.sticky-header {
+    transition: all 0.3s ease;
+}
+
+.sticky-header.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Ingredient list styling */
+.ingredient-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+.ingredient-item:last-child {
+    border-bottom: none;
+}
+
+/* Substitution hint */
+.substitution-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: #E67E22;
+    cursor: pointer;
+}
+
+/* Collection card */
+.collection-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.collection-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+.collection-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    z-index: 1;
+    color: white;
 }

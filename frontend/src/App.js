@@ -1,53 +1,102 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { Toaster } from "./components/ui/sonner";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Pages
+import Landing from "./pages/Landing";
+import Dashboard from "./pages/Dashboard";
+import RecipeExplorer from "./pages/RecipeExplorer";
+import RecipeDetail from "./pages/RecipeDetail";
+import MealPlanner from "./pages/MealPlanner";
+import GroceryList from "./pages/GroceryList";
+import Pantry from "./pages/Pantry";
+import Collections from "./pages/Collections";
+import Account from "./pages/Account";
+import SharedMealPlan from "./pages/SharedMealPlan";
+import AuthCallback from "./pages/AuthCallback";
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+import "./App.css";
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+// REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
+
+// Protected Route wrapper
+const ProtectedRoute = ({ children }) => {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F9F8F6]">
+        <div className="animate-pulse text-center">
+          <div className="w-16 h-16 bg-[#4A6C47] rounded-full mx-auto mb-4 flex items-center justify-center">
+            <span className="text-white text-2xl">🍽️</span>
+          </div>
+          <p className="text-muted-foreground">Loading SmartMeal...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/" state={{ from: location }} replace />;
+  }
+
+  return children;
+};
+
+// App Router with session_id detection
+function AppRouter() {
+  const location = useLocation();
+
+  // Check URL fragment for session_id BEFORE rendering routes
+  // This synchronous check prevents race conditions
+  if (location.hash?.includes('session_id=')) {
+    return <AuthCallback />;
+  }
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/auth/callback" element={<AuthCallback />} />
+      <Route path="/shared/meal-plan/:shareId" element={<SharedMealPlan />} />
+      
+      {/* Protected Routes */}
+      <Route path="/dashboard" element={
+        <ProtectedRoute><Dashboard /></ProtectedRoute>
+      } />
+      <Route path="/recipes" element={
+        <ProtectedRoute><RecipeExplorer /></ProtectedRoute>
+      } />
+      <Route path="/recipes/:recipeId" element={
+        <ProtectedRoute><RecipeDetail /></ProtectedRoute>
+      } />
+      <Route path="/meal-planner" element={
+        <ProtectedRoute><MealPlanner /></ProtectedRoute>
+      } />
+      <Route path="/grocery-list" element={
+        <ProtectedRoute><GroceryList /></ProtectedRoute>
+      } />
+      <Route path="/pantry" element={
+        <ProtectedRoute><Pantry /></ProtectedRoute>
+      } />
+      <Route path="/collections" element={
+        <ProtectedRoute><Collections /></ProtectedRoute>
+      } />
+      <Route path="/account" element={
+        <ProtectedRoute><Account /></ProtectedRoute>
+      } />
+    </Routes>
   );
-};
+}
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRouter />
+        <Toaster position="top-center" richColors />
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 

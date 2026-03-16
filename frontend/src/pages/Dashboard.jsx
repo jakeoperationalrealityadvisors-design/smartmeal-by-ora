@@ -1,0 +1,254 @@
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import Layout from '../components/Layout';
+import { useAuth } from '../context/AuthContext';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { 
+  ChefHat, 
+  Calendar, 
+  ShoppingCart, 
+  Package, 
+  ArrowRight,
+  Clock,
+  Users,
+  TrendingUp,
+  Plus
+} from 'lucide-react';
+import { toast } from 'sonner';
+
+const API = process.env.REACT_APP_BACKEND_URL + '/api';
+
+const Dashboard = () => {
+  const { user, household, createHousehold } = useAuth();
+  const [recentRecipes, setRecentRecipes] = useState([]);
+  const [mealPlanCount, setMealPlanCount] = useState(0);
+  const [pantryCount, setPantryCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
+  const fetchDashboardData = async () => {
+    try {
+      // Fetch recent recipes
+      const recipesRes = await fetch(`${API}/recipes?limit=4`, {
+        credentials: 'include'
+      });
+      if (recipesRes.ok) {
+        const data = await recipesRes.json();
+        setRecentRecipes(data.recipes || []);
+      }
+
+      // Fetch meal plans
+      const today = new Date();
+      const weekStart = new Date(today);
+      weekStart.setDate(today.getDate() - today.getDay());
+      
+      const mpRes = await fetch(`${API}/meal-plans?week_start=${weekStart.toISOString().split('T')[0]}`, {
+        credentials: 'include'
+      });
+      if (mpRes.ok) {
+        const data = await mpRes.json();
+        setMealPlanCount(data.meal_plans?.length || 0);
+      }
+
+      // Fetch pantry
+      const pantryRes = await fetch(`${API}/pantry`, {
+        credentials: 'include'
+      });
+      if (pantryRes.ok) {
+        const data = await pantryRes.json();
+        setPantryCount(data.items?.length || 0);
+      }
+    } catch (error) {
+      console.error('Dashboard fetch error:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCreateHousehold = async () => {
+    const name = user?.name ? `${user.name}'s Kitchen` : 'My Kitchen';
+    const result = await createHousehold(name);
+    if (result) {
+      toast.success('Household created!');
+    } else {
+      toast.error('Failed to create household');
+    }
+  };
+
+  const quickActions = [
+    { label: 'Browse Recipes', icon: ChefHat, path: '/recipes', color: 'bg-[#4A6C47]' },
+    { label: 'Plan Meals', icon: Calendar, path: '/meal-planner', color: 'bg-[#E67E22]' },
+    { label: 'Grocery List', icon: ShoppingCart, path: '/grocery-list', color: 'bg-blue-500' },
+    { label: 'My Pantry', icon: Package, path: '/pantry', color: 'bg-purple-500' },
+  ];
+
+  return (
+    <Layout>
+      <div className="max-w-7xl mx-auto px-4 md:px-8 animate-fade-in">
+        {/* Welcome Section */}
+        <div className="mb-8">
+          <h1 
+            className="text-3xl md:text-4xl mb-2"
+            style={{ fontFamily: 'Playfair Display, serif' }}
+            data-testid="dashboard-welcome"
+          >
+            Welcome back, {user?.name?.split(' ')[0] || 'Chef'}!
+          </h1>
+          <p className="text-muted-foreground">
+            Ready to plan some delicious meals?
+          </p>
+        </div>
+
+        {/* Household Setup Card */}
+        {!household && (
+          <Card className="mb-8 border-[#E67E22] bg-[#E67E22]/5" data-testid="household-setup-card">
+            <CardContent className="flex flex-col md:flex-row items-center justify-between gap-4 py-6">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-[#E67E22]/20 rounded-full flex items-center justify-center">
+                  <Users className="w-6 h-6 text-[#E67E22]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold">Set up your household</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Create a household to start planning meals and tracking your pantry
+                  </p>
+                </div>
+              </div>
+              <Button 
+                onClick={handleCreateHousehold}
+                className="bg-[#E67E22] hover:bg-[#D35400]"
+                data-testid="create-household-btn"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Create Household
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Quick Actions */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {quickActions.map((action, index) => {
+            const Icon = action.icon;
+            return (
+              <Link 
+                key={index} 
+                to={action.path}
+                data-testid={`quick-action-${action.label.toLowerCase().replace(' ', '-')}`}
+              >
+                <Card className="hover:shadow-md transition-all hover:-translate-y-1 cursor-pointer h-full">
+                  <CardContent className="flex flex-col items-center justify-center py-6 text-center">
+                    <div className={`w-12 h-12 ${action.color} rounded-xl flex items-center justify-center mb-3`}>
+                      <Icon className="w-6 h-6 text-white" />
+                    </div>
+                    <span className="font-medium text-sm">{action.label}</span>
+                  </CardContent>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Card data-testid="stats-meals-planned">
+            <CardContent className="flex items-center gap-4 py-6">
+              <div className="w-12 h-12 bg-[#4A6C47]/10 rounded-xl flex items-center justify-center">
+                <Calendar className="w-6 h-6 text-[#4A6C47]" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">{mealPlanCount}</p>
+                <p className="text-sm text-muted-foreground">Meals planned this week</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card data-testid="stats-pantry-items">
+            <CardContent className="flex items-center gap-4 py-6">
+              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                <Package className="w-6 h-6 text-purple-600" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">{pantryCount}</p>
+                <p className="text-sm text-muted-foreground">Pantry items tracked</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card data-testid="stats-recipes">
+            <CardContent className="flex items-center gap-4 py-6">
+              <div className="w-12 h-12 bg-[#E67E22]/10 rounded-xl flex items-center justify-center">
+                <TrendingUp className="w-6 h-6 text-[#E67E22]" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold">200+</p>
+                <p className="text-sm text-muted-foreground">Recipes available</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Recent Recipes */}
+        <Card data-testid="recent-recipes-section">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <CardTitle style={{ fontFamily: 'Playfair Display, serif' }}>
+              Discover Recipes
+            </CardTitle>
+            <Link to="/recipes">
+              <Button variant="ghost" size="sm" data-testid="view-all-recipes-btn">
+                View All
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </Button>
+            </Link>
+          </CardHeader>
+          <CardContent>
+            {loading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[...Array(4)].map((_, i) => (
+                  <div key={i} className="animate-pulse">
+                    <div className="h-40 bg-gray-200 rounded-xl mb-3" />
+                    <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
+                    <div className="h-3 bg-gray-200 rounded w-1/2" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {recentRecipes.map((recipe) => (
+                  <Link 
+                    key={recipe.recipe_id} 
+                    to={`/recipes/${recipe.recipe_id}`}
+                    className="recipe-card"
+                    data-testid={`recipe-card-${recipe.recipe_id}`}
+                  >
+                    <div className="rounded-xl overflow-hidden border border-border/40 bg-white">
+                      <img
+                        src={recipe.image_url}
+                        alt={recipe.title}
+                        className="w-full h-36 object-cover"
+                      />
+                      <div className="p-3">
+                        <h3 className="font-medium text-sm line-clamp-1">{recipe.title}</h3>
+                        <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
+                          <Clock className="w-3 h-3" />
+                          <span>{recipe.prep_time + recipe.cook_time} min</span>
+                          <span className="text-[#4A6C47] ml-auto">{recipe.category}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </Layout>
+  );
+};
+
+export default Dashboard;
