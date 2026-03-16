@@ -425,17 +425,27 @@ async def get_recipe(recipe_id: str):
     if not recipe:
         raise HTTPException(status_code=404, detail="Recipe not found")
     
+    # OPTIMIZED: Batch fetch substitutions instead of N+1 queries
+    ingredient_names = [ing["ingredient_name"].lower() for ing in recipe.get("ingredients", [])]
+    all_subs = await db.ingredient_substitutions.find(
+        {"original": {"$regex": "|".join(ingredient_names), "$options": "i"}},
+        {"_id": 0}
+    ).to_list(100)
+    
+    # Create lookup map for O(1) access
+    subs_map = {sub["original"].lower(): sub["substitutes"] for sub in all_subs}
+    
     substitutions = []
     for ing in recipe.get("ingredients", []):
-        sub = await db.ingredient_substitutions.find_one(
-            {"original": {"$regex": ing["ingredient_name"], "$options": "i"}},
-            {"_id": 0}
-        )
-        if sub:
-            substitutions.append({
-                "original": ing["ingredient_name"],
-                "substitutes": sub["substitutes"]
-            })
+        ing_lower = ing["ingredient_name"].lower()
+        # Check for exact or partial match
+        for original, subs in subs_map.items():
+            if ing_lower in original or original in ing_lower:
+                substitutions.append({
+                    "original": ing["ingredient_name"],
+                    "substitutes": subs
+                })
+                break
     
     return {"recipe": recipe, "substitutions": substitutions}
 
@@ -784,13 +794,20 @@ async def generate_grocery_list(
         }
     }).to_list(100)
     
+    # OPTIMIZED: Batch fetch all recipes instead of N+1 queries
+    recipe_ids = [mp["recipe_id"] for mp in meal_plans]
+    recipes_list = await db.recipes.find(
+        {"recipe_id": {"$in": recipe_ids}},
+        {"_id": 0}
+    ).to_list(100)
+    
+    # Create lookup map for O(1) access
+    recipes_map = {r["recipe_id"]: r for r in recipes_list}
+    
     ingredients_map = {}
     
     for mp in meal_plans:
-        recipe = await db.recipes.find_one(
-            {"recipe_id": mp["recipe_id"]},
-            {"_id": 0}
-        )
+        recipe = recipes_map.get(mp["recipe_id"])
         
         if recipe:
             for ing in recipe.get("ingredients", []):
@@ -1249,17 +1266,25 @@ async def get_dashboard_summary(user: User = Depends(get_current_user)):
             "date": today
         }, {"_id": 0}).to_list(10)
         
-        for mp in today_plans:
-            recipe = await db.recipes.find_one(
-                {"recipe_id": mp["recipe_id"]},
+        # OPTIMIZED: Batch fetch all recipes instead of N+1 queries
+        if today_plans:
+            recipe_ids = [mp["recipe_id"] for mp in today_plans]
+            recipes_list = await db.recipes.find(
+                {"recipe_id": {"$in": recipe_ids}},
                 {"_id": 0, "title": 1, "image_url": 1, "prep_time": 1, "cook_time": 1, "recipe_id": 1}
-            )
-            if recipe:
-                today_meals.append({
-                    "meal_plan_id": mp["meal_plan_id"],
-                    "meal_type": mp.get("meal_type", "dinner"),
-                    "recipe": recipe
-                })
+            ).to_list(10)
+            
+            # Create lookup map for O(1) access
+            recipes_map = {r["recipe_id"]: r for r in recipes_list}
+            
+            for mp in today_plans:
+                recipe = recipes_map.get(mp["recipe_id"])
+                if recipe:
+                    today_meals.append({
+                        "meal_plan_id": mp["meal_plan_id"],
+                        "meal_type": mp.get("meal_type", "dinner"),
+                        "recipe": recipe
+                    })
     
     # Week stats
     week_meal_count = 0
@@ -1334,18 +1359,26 @@ async def get_cook_mode_data(recipe_id: str):
                 "timer_seconds": timer
             })
     
-    # Get substitutions
+    # OPTIMIZED: Batch fetch substitutions instead of N+1 queries
+    ingredient_names = [ing["ingredient_name"].lower() for ing in recipe.get("ingredients", [])]
+    all_subs = await db.ingredient_substitutions.find(
+        {"original": {"$regex": "|".join(ingredient_names), "$options": "i"}},
+        {"_id": 0}
+    ).to_list(100)
+    
+    # Create lookup map for O(1) access
+    subs_map = {sub["original"].lower(): sub["substitutes"] for sub in all_subs}
+    
     substitutions = []
     for ing in recipe.get("ingredients", []):
-        sub = await db.ingredient_substitutions.find_one(
-            {"original": {"$regex": ing["ingredient_name"], "$options": "i"}},
-            {"_id": 0}
-        )
-        if sub:
-            substitutions.append({
-                "original": ing["ingredient_name"],
-                "substitutes": sub["substitutes"]
-            })
+        ing_lower = ing["ingredient_name"].lower()
+        for original, subs in subs_map.items():
+            if ing_lower in original or original in ing_lower:
+                substitutions.append({
+                    "original": ing["ingredient_name"],
+                    "substitutes": subs
+                })
+                break
     
     return {
         "recipe_id": recipe["recipe_id"],
