@@ -3728,6 +3728,910 @@ RECIPES = [
             {"ingredient_name": "olive oil", "quantity": 2, "unit": "tablespoons"},
             {"ingredient_name": "balsamic glaze", "quantity": 2, "unit": "tablespoons"}
         ]
+    },
+    # ========== ADDITIONAL RECIPES TO REACH 180 ==========
+    # ========== SOUPS ==========
+    {
+        "title": "Tom Yum Soup",
+        "description": "Spicy Thai hot and sour soup with shrimp",
+        "category": "soup",
+        "cuisine": "Thai",
+        "difficulty": "Medium",
+        "prep_time": 15,
+        "cook_time": 20,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Bring broth to boil with lemongrass and galangal",
+            "Add mushrooms and tomatoes",
+            "Add shrimp and cook until pink",
+            "Season with fish sauce and lime juice",
+            "Garnish with cilantro"
+        ],
+        "ingredients": [
+            {"ingredient_name": "shrimp", "quantity": 0.5, "unit": "lb"},
+            {"ingredient_name": "chicken broth", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "lemongrass", "quantity": 2, "unit": "stalks"},
+            {"ingredient_name": "mushrooms", "quantity": 1, "unit": "cup"},
+            {"ingredient_name": "lime", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "fish sauce", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "French Onion Soup",
+        "description": "Caramelized onion soup with melted gruyere",
+        "category": "soup",
+        "cuisine": "French",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 60,
+        "servings": 6,
+        "diet_tags": [],
+        "instructions": [
+            "Slowly caramelize onions in butter",
+            "Add wine and reduce",
+            "Add beef broth and simmer",
+            "Ladle into oven-safe bowls",
+            "Top with bread and gruyere, broil until bubbly"
+        ],
+        "ingredients": [
+            {"ingredient_name": "onions", "quantity": 4, "unit": "large"},
+            {"ingredient_name": "beef broth", "quantity": 6, "unit": "cups"},
+            {"ingredient_name": "gruyere cheese", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"},
+            {"ingredient_name": "white wine", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "baguette", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Miso Soup",
+        "description": "Traditional Japanese soup with tofu and seaweed",
+        "category": "soup",
+        "cuisine": "Japanese",
+        "difficulty": "Easy",
+        "prep_time": 5,
+        "cook_time": 10,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "vegan"],
+        "instructions": [
+            "Bring dashi to simmer",
+            "Add tofu cubes",
+            "Dissolve miso paste in broth",
+            "Add wakame seaweed",
+            "Garnish with green onions"
+        ],
+        "ingredients": [
+            {"ingredient_name": "dashi", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "miso paste", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "tofu", "quantity": 8, "unit": "oz"},
+            {"ingredient_name": "wakame seaweed", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "green onions", "quantity": 2, "unit": "stalks"}
+        ]
+    },
+    {
+        "title": "Clam Chowder",
+        "description": "Creamy New England style chowder",
+        "category": "soup",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 30,
+        "servings": 6,
+        "diet_tags": [],
+        "instructions": [
+            "Cook bacon until crispy",
+            "Sauté onions and celery",
+            "Add potatoes and clam juice",
+            "Simmer until potatoes are tender",
+            "Add cream and clams"
+        ],
+        "ingredients": [
+            {"ingredient_name": "clams", "quantity": 2, "unit": "cans"},
+            {"ingredient_name": "potatoes", "quantity": 3, "unit": "medium"},
+            {"ingredient_name": "bacon", "quantity": 4, "unit": "strips"},
+            {"ingredient_name": "heavy cream", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "celery", "quantity": 2, "unit": "stalks"}
+        ]
+    },
+    {
+        "title": "Gazpacho",
+        "description": "Chilled Spanish tomato soup",
+        "category": "soup",
+        "cuisine": "Spanish",
+        "difficulty": "Easy",
+        "prep_time": 20,
+        "cook_time": 0,
+        "servings": 6,
+        "diet_tags": ["vegetarian", "vegan", "gluten-free"],
+        "instructions": [
+            "Blend tomatoes, cucumber, and peppers",
+            "Add bread for thickness",
+            "Season with garlic and sherry vinegar",
+            "Chill for at least 2 hours",
+            "Serve cold with diced vegetables"
+        ],
+        "ingredients": [
+            {"ingredient_name": "tomatoes", "quantity": 2, "unit": "lbs"},
+            {"ingredient_name": "cucumber", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "bell pepper", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "garlic", "quantity": 2, "unit": "cloves"},
+            {"ingredient_name": "olive oil", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "sherry vinegar", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    # ========== VEGETARIAN MAINS ==========
+    {
+        "title": "Mushroom Risotto",
+        "description": "Creamy Italian rice with porcini mushrooms",
+        "category": "vegetarian",
+        "cuisine": "Italian",
+        "difficulty": "Medium",
+        "prep_time": 15,
+        "cook_time": 35,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Toast arborio rice in butter",
+            "Add wine and let absorb",
+            "Gradually add warm broth",
+            "Stir in sautéed mushrooms",
+            "Finish with parmesan and butter"
+        ],
+        "ingredients": [
+            {"ingredient_name": "arborio rice", "quantity": 1.5, "unit": "cups"},
+            {"ingredient_name": "mushrooms", "quantity": 12, "unit": "oz"},
+            {"ingredient_name": "vegetable broth", "quantity": 5, "unit": "cups"},
+            {"ingredient_name": "parmesan cheese", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "white wine", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Vegetable Curry",
+        "description": "Aromatic Indian vegetable curry with coconut milk",
+        "category": "vegetarian",
+        "cuisine": "Indian",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "vegan", "gluten-free"],
+        "instructions": [
+            "Sauté onions with curry paste",
+            "Add mixed vegetables",
+            "Pour in coconut milk",
+            "Simmer until vegetables are tender",
+            "Serve over rice with cilantro"
+        ],
+        "ingredients": [
+            {"ingredient_name": "mixed vegetables", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "coconut milk", "quantity": 14, "unit": "oz"},
+            {"ingredient_name": "curry paste", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"},
+            {"ingredient_name": "rice", "quantity": 2, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Eggplant Parmesan",
+        "description": "Breaded eggplant with marinara and mozzarella",
+        "category": "vegetarian",
+        "cuisine": "Italian",
+        "difficulty": "Medium",
+        "prep_time": 30,
+        "cook_time": 45,
+        "servings": 6,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Slice and salt eggplant",
+            "Bread with flour, egg, and breadcrumbs",
+            "Fry until golden",
+            "Layer with marinara and cheese",
+            "Bake until bubbly"
+        ],
+        "ingredients": [
+            {"ingredient_name": "eggplant", "quantity": 2, "unit": "large"},
+            {"ingredient_name": "marinara sauce", "quantity": 3, "unit": "cups"},
+            {"ingredient_name": "mozzarella cheese", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "parmesan cheese", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "breadcrumbs", "quantity": 1.5, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 3, "unit": "pieces"}
+        ]
+    },
+    {
+        "title": "Black Bean Tacos",
+        "description": "Spiced black beans in corn tortillas",
+        "category": "vegetarian",
+        "cuisine": "Mexican",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "vegan", "gluten-free"],
+        "instructions": [
+            "Season and heat black beans",
+            "Warm corn tortillas",
+            "Top with beans, salsa, and avocado",
+            "Add cilantro and lime"
+        ],
+        "ingredients": [
+            {"ingredient_name": "black beans", "quantity": 30, "unit": "oz"},
+            {"ingredient_name": "corn tortillas", "quantity": 8, "unit": "pieces"},
+            {"ingredient_name": "avocado", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "salsa", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "cilantro", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "lime", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Stuffed Bell Peppers",
+        "description": "Peppers filled with rice and vegetables",
+        "category": "vegetarian",
+        "cuisine": "Mediterranean",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 40,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Cut tops off peppers and remove seeds",
+            "Cook rice with herbs and vegetables",
+            "Stuff peppers with rice mixture",
+            "Top with cheese",
+            "Bake until peppers are tender"
+        ],
+        "ingredients": [
+            {"ingredient_name": "bell peppers", "quantity": 4, "unit": "large"},
+            {"ingredient_name": "rice", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "diced tomatoes", "quantity": 14, "unit": "oz"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "feta cheese", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "oregano", "quantity": 1, "unit": "teaspoon"}
+        ]
+    },
+    # ========== QUICK MEALS ==========
+    {
+        "title": "BLT Sandwich",
+        "description": "Classic bacon, lettuce, and tomato sandwich",
+        "category": "quick-meals",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 10,
+        "servings": 2,
+        "diet_tags": [],
+        "instructions": [
+            "Cook bacon until crispy",
+            "Toast bread",
+            "Spread mayo on bread",
+            "Layer bacon, lettuce, and tomato"
+        ],
+        "ingredients": [
+            {"ingredient_name": "bacon", "quantity": 8, "unit": "strips"},
+            {"ingredient_name": "bread", "quantity": 4, "unit": "slices"},
+            {"ingredient_name": "lettuce", "quantity": 4, "unit": "leaves"},
+            {"ingredient_name": "tomato", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "mayonnaise", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Quesadilla",
+        "description": "Crispy tortilla with melted cheese",
+        "category": "quick-meals",
+        "cuisine": "Mexican",
+        "difficulty": "Easy",
+        "prep_time": 5,
+        "cook_time": 10,
+        "servings": 2,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Place tortilla in pan",
+            "Add cheese and fillings",
+            "Fold and cook until golden",
+            "Flip and cook other side",
+            "Serve with salsa and sour cream"
+        ],
+        "ingredients": [
+            {"ingredient_name": "flour tortillas", "quantity": 2, "unit": "large"},
+            {"ingredient_name": "cheddar cheese", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "salsa", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "sour cream", "quantity": 0.25, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Egg Fried Rice",
+        "description": "Quick stir-fried rice with vegetables",
+        "category": "quick-meals",
+        "cuisine": "Chinese",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 10,
+        "servings": 4,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Heat oil in wok",
+            "Scramble eggs and set aside",
+            "Stir-fry vegetables",
+            "Add cold rice and soy sauce",
+            "Mix in eggs and serve"
+        ],
+        "ingredients": [
+            {"ingredient_name": "cooked rice", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 3, "unit": "pieces"},
+            {"ingredient_name": "peas", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "carrots", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "soy sauce", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "green onions", "quantity": 3, "unit": "stalks"}
+        ]
+    },
+    {
+        "title": "Tuna Melt",
+        "description": "Open-faced tuna sandwich with melted cheese",
+        "category": "quick-meals",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 5,
+        "servings": 2,
+        "diet_tags": [],
+        "instructions": [
+            "Mix tuna with mayo and celery",
+            "Spread on bread slices",
+            "Top with cheese",
+            "Broil until cheese melts"
+        ],
+        "ingredients": [
+            {"ingredient_name": "canned tuna", "quantity": 10, "unit": "oz"},
+            {"ingredient_name": "bread", "quantity": 4, "unit": "slices"},
+            {"ingredient_name": "mayonnaise", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "cheddar cheese", "quantity": 4, "unit": "slices"},
+            {"ingredient_name": "celery", "quantity": 1, "unit": "stalk"}
+        ]
+    },
+    {
+        "title": "Ramen Noodles",
+        "description": "Quick noodle soup with soft boiled egg",
+        "category": "quick-meals",
+        "cuisine": "Japanese",
+        "difficulty": "Easy",
+        "prep_time": 5,
+        "cook_time": 15,
+        "servings": 2,
+        "diet_tags": [],
+        "instructions": [
+            "Boil broth with seasonings",
+            "Cook ramen noodles",
+            "Soft boil eggs",
+            "Assemble bowls with noodles and broth",
+            "Top with egg, green onions, and nori"
+        ],
+        "ingredients": [
+            {"ingredient_name": "ramen noodles", "quantity": 2, "unit": "packages"},
+            {"ingredient_name": "chicken broth", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "green onions", "quantity": 2, "unit": "stalks"},
+            {"ingredient_name": "soy sauce", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    # ========== PORK RECIPES ==========
+    {
+        "title": "Pulled Pork",
+        "description": "Slow-cooked shredded pork with BBQ sauce",
+        "category": "family-dinner",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 480,
+        "servings": 8,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Season pork shoulder with dry rub",
+            "Place in slow cooker",
+            "Cook on low for 8 hours",
+            "Shred with forks",
+            "Mix with BBQ sauce"
+        ],
+        "ingredients": [
+            {"ingredient_name": "pork shoulder", "quantity": 4, "unit": "lbs"},
+            {"ingredient_name": "bbq sauce", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "brown sugar", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "paprika", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "garlic powder", "quantity": 1, "unit": "tablespoon"}
+        ]
+    },
+    {
+        "title": "Pork Tenderloin",
+        "description": "Herb-roasted pork with pan sauce",
+        "category": "family-dinner",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Season pork with herbs",
+            "Sear on all sides",
+            "Roast in oven until done",
+            "Rest before slicing",
+            "Make pan sauce with wine and butter"
+        ],
+        "ingredients": [
+            {"ingredient_name": "pork tenderloin", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "rosemary", "quantity": 2, "unit": "sprigs"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"},
+            {"ingredient_name": "butter", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "white wine", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Pork Schnitzel",
+        "description": "Crispy breaded pork cutlets",
+        "category": "family-dinner",
+        "cuisine": "German",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Pound pork cutlets thin",
+            "Dredge in flour, egg, breadcrumbs",
+            "Fry in butter until golden",
+            "Serve with lemon wedges"
+        ],
+        "ingredients": [
+            {"ingredient_name": "pork cutlets", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "flour", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "breadcrumbs", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "lemon", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Carnitas",
+        "description": "Mexican-style braised pork",
+        "category": "family-dinner",
+        "cuisine": "Mexican",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 240,
+        "servings": 8,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Season pork with spices",
+            "Braise in orange juice",
+            "Shred when tender",
+            "Crisp under broiler",
+            "Serve in tortillas"
+        ],
+        "ingredients": [
+            {"ingredient_name": "pork shoulder", "quantity": 3, "unit": "lbs"},
+            {"ingredient_name": "orange juice", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "cumin", "quantity": 1, "unit": "tablespoon"},
+            {"ingredient_name": "oregano", "quantity": 1, "unit": "tablespoon"},
+            {"ingredient_name": "corn tortillas", "quantity": 12, "unit": "pieces"},
+            {"ingredient_name": "cilantro", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Char Siu Pork",
+        "description": "Chinese BBQ pork with honey glaze",
+        "category": "family-dinner",
+        "cuisine": "Chinese",
+        "difficulty": "Medium",
+        "prep_time": 240,
+        "cook_time": 30,
+        "servings": 6,
+        "diet_tags": ["dairy-free"],
+        "instructions": [
+            "Marinate pork in char siu sauce",
+            "Let sit for at least 4 hours",
+            "Roast at high heat",
+            "Baste with honey glaze",
+            "Slice and serve"
+        ],
+        "ingredients": [
+            {"ingredient_name": "pork shoulder", "quantity": 2, "unit": "lbs"},
+            {"ingredient_name": "hoisin sauce", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "soy sauce", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "honey", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "five spice powder", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"}
+        ]
+    },
+    # ========== LAMB RECIPES ==========
+    {
+        "title": "Lamb Chops",
+        "description": "Pan-seared lamb with herb butter",
+        "category": "family-dinner",
+        "cuisine": "French",
+        "difficulty": "Medium",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "keto"],
+        "instructions": [
+            "Season lamb chops generously",
+            "Sear in hot pan",
+            "Add butter, garlic, and rosemary",
+            "Baste with herb butter",
+            "Rest before serving"
+        ],
+        "ingredients": [
+            {"ingredient_name": "lamb chops", "quantity": 8, "unit": "pieces"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"},
+            {"ingredient_name": "rosemary", "quantity": 4, "unit": "sprigs"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"},
+            {"ingredient_name": "thyme", "quantity": 4, "unit": "sprigs"}
+        ]
+    },
+    {
+        "title": "Lamb Gyros",
+        "description": "Greek-style lamb in pita with tzatziki",
+        "category": "quick-meals",
+        "cuisine": "Greek",
+        "difficulty": "Medium",
+        "prep_time": 30,
+        "cook_time": 20,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Season lamb with Greek spices",
+            "Grill or pan-fry until done",
+            "Slice thin",
+            "Warm pita bread",
+            "Assemble with tzatziki and vegetables"
+        ],
+        "ingredients": [
+            {"ingredient_name": "lamb leg", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "pita bread", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "cucumber", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "yogurt", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "red onion", "quantity": 0.5, "unit": "medium"},
+            {"ingredient_name": "tomato", "quantity": 1, "unit": "medium"}
+        ]
+    },
+    {
+        "title": "Lamb Rogan Josh",
+        "description": "Aromatic Kashmiri lamb curry",
+        "category": "family-dinner",
+        "cuisine": "Indian",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 90,
+        "servings": 6,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Brown lamb pieces",
+            "Toast spices in oil",
+            "Add yogurt and tomatoes",
+            "Simmer until lamb is tender",
+            "Finish with fresh herbs"
+        ],
+        "ingredients": [
+            {"ingredient_name": "lamb", "quantity": 2, "unit": "lbs"},
+            {"ingredient_name": "yogurt", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "tomatoes", "quantity": 14, "unit": "oz"},
+            {"ingredient_name": "garam masala", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "ginger", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "garlic", "quantity": 6, "unit": "cloves"}
+        ]
+    },
+    # ========== INTERNATIONAL DISHES ==========
+    {
+        "title": "Chicken Tikka Masala",
+        "description": "Creamy tomato curry with grilled chicken",
+        "category": "chicken",
+        "cuisine": "Indian",
+        "difficulty": "Medium",
+        "prep_time": 30,
+        "cook_time": 30,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Marinate chicken in yogurt and spices",
+            "Grill or broil chicken",
+            "Make creamy tomato sauce",
+            "Combine chicken with sauce",
+            "Serve with rice and naan"
+        ],
+        "ingredients": [
+            {"ingredient_name": "chicken breast", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "yogurt", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "crushed tomatoes", "quantity": 14, "unit": "oz"},
+            {"ingredient_name": "heavy cream", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "garam masala", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"}
+        ]
+    },
+    {
+        "title": "Beef Pho",
+        "description": "Vietnamese noodle soup with beef",
+        "category": "soup",
+        "cuisine": "Vietnamese",
+        "difficulty": "Hard",
+        "prep_time": 30,
+        "cook_time": 180,
+        "servings": 6,
+        "diet_tags": ["dairy-free"],
+        "instructions": [
+            "Char onion and ginger",
+            "Simmer beef bones with spices",
+            "Strain broth",
+            "Cook rice noodles",
+            "Assemble with rare beef and herbs"
+        ],
+        "ingredients": [
+            {"ingredient_name": "beef bones", "quantity": 3, "unit": "lbs"},
+            {"ingredient_name": "rice noodles", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "sirloin steak", "quantity": 0.5, "unit": "lb"},
+            {"ingredient_name": "star anise", "quantity": 3, "unit": "pieces"},
+            {"ingredient_name": "cinnamon stick", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "bean sprouts", "quantity": 2, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Bibimbap",
+        "description": "Korean rice bowl with vegetables and egg",
+        "category": "quick-meals",
+        "cuisine": "Korean",
+        "difficulty": "Medium",
+        "prep_time": 30,
+        "cook_time": 20,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Cook rice",
+            "Prepare assorted vegetables",
+            "Cook beef with soy and sesame",
+            "Fry eggs sunny side up",
+            "Assemble bowls with gochujang"
+        ],
+        "ingredients": [
+            {"ingredient_name": "rice", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "ground beef", "quantity": 0.5, "unit": "lb"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "spinach", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "carrots", "quantity": 2, "unit": "medium"},
+            {"ingredient_name": "gochujang", "quantity": 0.25, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Chicken Satay",
+        "description": "Grilled chicken skewers with peanut sauce",
+        "category": "appetizer",
+        "cuisine": "Thai",
+        "difficulty": "Easy",
+        "prep_time": 30,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Marinate chicken in coconut milk and spices",
+            "Thread onto skewers",
+            "Grill until charred",
+            "Make peanut dipping sauce",
+            "Serve with cucumber salad"
+        ],
+        "ingredients": [
+            {"ingredient_name": "chicken breast", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "coconut milk", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "peanut butter", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "soy sauce", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "curry powder", "quantity": 1, "unit": "tablespoon"},
+            {"ingredient_name": "lime", "quantity": 2, "unit": "pieces"}
+        ]
+    },
+    {
+        "title": "Fish Tacos",
+        "description": "Baja-style fish tacos with slaw",
+        "category": "seafood",
+        "cuisine": "Mexican",
+        "difficulty": "Easy",
+        "prep_time": 20,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Season fish with cumin and chili",
+            "Grill or pan-fry fish",
+            "Make creamy slaw",
+            "Warm corn tortillas",
+            "Assemble with chipotle mayo"
+        ],
+        "ingredients": [
+            {"ingredient_name": "white fish fillets", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "corn tortillas", "quantity": 8, "unit": "pieces"},
+            {"ingredient_name": "cabbage", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "mayonnaise", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "lime", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "cilantro", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    # ========== FINAL 7 RECIPES TO REACH 180 ==========
+    {
+        "title": "Shakshuka with Feta",
+        "description": "Middle Eastern eggs in spiced tomato sauce",
+        "category": "breakfast",
+        "cuisine": "Middle Eastern",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 25,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Sauté onions and peppers",
+            "Add tomatoes and spices",
+            "Create wells and crack eggs",
+            "Top with feta cheese",
+            "Serve with crusty bread"
+        ],
+        "ingredients": [
+            {"ingredient_name": "eggs", "quantity": 6, "unit": "pieces"},
+            {"ingredient_name": "crushed tomatoes", "quantity": 28, "unit": "oz"},
+            {"ingredient_name": "feta cheese", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "bell pepper", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "cumin", "quantity": 1, "unit": "teaspoon"}
+        ]
+    },
+    {
+        "title": "Shrimp Scampi",
+        "description": "Garlic butter shrimp with white wine and pasta",
+        "category": "seafood",
+        "cuisine": "Italian",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Cook pasta al dente",
+            "Sauté garlic in butter",
+            "Add shrimp and white wine",
+            "Toss with pasta and parsley",
+            "Finish with lemon juice"
+        ],
+        "ingredients": [
+            {"ingredient_name": "shrimp", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "linguine", "quantity": 12, "unit": "oz"},
+            {"ingredient_name": "butter", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "garlic", "quantity": 6, "unit": "cloves"},
+            {"ingredient_name": "white wine", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "lemon", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Beef Stew",
+        "description": "Hearty slow-cooked beef with root vegetables",
+        "category": "beef",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 20,
+        "cook_time": 180,
+        "servings": 6,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Brown beef chunks",
+            "Add onions and garlic",
+            "Add potatoes and carrots",
+            "Pour in broth and wine",
+            "Simmer for 3 hours"
+        ],
+        "ingredients": [
+            {"ingredient_name": "beef chuck", "quantity": 2, "unit": "lbs"},
+            {"ingredient_name": "potatoes", "quantity": 4, "unit": "medium"},
+            {"ingredient_name": "carrots", "quantity": 4, "unit": "medium"},
+            {"ingredient_name": "beef broth", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "red wine", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "large"}
+        ]
+    },
+    {
+        "title": "Waffles",
+        "description": "Crispy Belgian-style waffles",
+        "category": "breakfast",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 20,
+        "servings": 4,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Mix dry ingredients",
+            "Whisk wet ingredients separately",
+            "Combine and let rest",
+            "Cook in preheated waffle iron",
+            "Serve with maple syrup and berries"
+        ],
+        "ingredients": [
+            {"ingredient_name": "flour", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "milk", "quantity": 1.75, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "sugar", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "baking powder", "quantity": 1, "unit": "tablespoon"}
+        ]
+    },
+    {
+        "title": "Pad See Ew",
+        "description": "Thai stir-fried rice noodles with Chinese broccoli",
+        "category": "quick-meals",
+        "cuisine": "Thai",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 10,
+        "servings": 2,
+        "diet_tags": ["dairy-free"],
+        "instructions": [
+            "Soak rice noodles",
+            "Stir-fry chicken until cooked",
+            "Add garlic and Chinese broccoli",
+            "Toss in noodles with sauces",
+            "Add egg and scramble"
+        ],
+        "ingredients": [
+            {"ingredient_name": "wide rice noodles", "quantity": 8, "unit": "oz"},
+            {"ingredient_name": "chicken breast", "quantity": 0.5, "unit": "lb"},
+            {"ingredient_name": "chinese broccoli", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "soy sauce", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "egg", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "garlic", "quantity": 3, "unit": "cloves"}
+        ]
+    },
+    {
+        "title": "Chocolate Mousse",
+        "description": "Airy French chocolate dessert",
+        "category": "dessert",
+        "cuisine": "French",
+        "difficulty": "Medium",
+        "prep_time": 30,
+        "cook_time": 0,
+        "servings": 6,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Melt chocolate and let cool",
+            "Whip cream to soft peaks",
+            "Whip egg whites to stiff peaks",
+            "Fold chocolate into egg yolks",
+            "Fold in cream and whites, chill"
+        ],
+        "ingredients": [
+            {"ingredient_name": "dark chocolate", "quantity": 8, "unit": "oz"},
+            {"ingredient_name": "heavy cream", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "sugar", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "vanilla extract", "quantity": 1, "unit": "teaspoon"}
+        ]
+    },
+    {
+        "title": "Butter Chicken",
+        "description": "Creamy Indian tomato curry with tender chicken",
+        "category": "chicken",
+        "cuisine": "Indian",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 30,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Marinate chicken in yogurt and spices",
+            "Grill or pan-fry chicken",
+            "Make tomato butter sauce",
+            "Add cream and spices",
+            "Combine chicken with sauce"
+        ],
+        "ingredients": [
+            {"ingredient_name": "chicken thighs", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "yogurt", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "tomato puree", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "heavy cream", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"},
+            {"ingredient_name": "garam masala", "quantity": 2, "unit": "teaspoons"}
+        ]
     }
 ]
 
@@ -3799,6 +4703,7 @@ async def seed_recipes():
         "British": "European",
         "Asian": "Asian",
         "Asian-American": "Asian",
+        "German": "European",
         "Various": "Global"
     }
     

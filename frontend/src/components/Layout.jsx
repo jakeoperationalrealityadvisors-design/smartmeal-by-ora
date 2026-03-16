@@ -178,7 +178,7 @@ const Layout = ({ children }) => {
       </header>
 
       {/* Main Content - Adjusted padding for mobile navigation */}
-      <main className="pt-16 md:pt-16 pb-24 md:pb-8">
+      <main className="pt-16 md:pt-16 pb-28 md:pb-8">
         {children}
       </main>
 
