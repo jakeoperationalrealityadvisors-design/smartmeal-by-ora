@@ -87,6 +87,10 @@ class Recipe(BaseModel):
     difficulty: str
     category: str
     cuisine: str
+    # New taxonomy fields
+    origin: Optional[str] = None  # e.g., "American", "Italian", "Asian"
+    meal_type: Optional[str] = None  # e.g., "breakfast", "lunch", "dinner", "snack"
+    item_type: Optional[str] = None  # e.g., "main course", "side dish", "appetizer", "dessert"
     diet_tags: List[str] = []
     instructions: List[str]
     ingredients: List[RecipeIngredient]
@@ -151,6 +155,16 @@ class CollectionCreate(BaseModel):
 class IngredientSubstitution(BaseModel):
     original: str
     substitutes: List[str]
+
+# Ingredient Alias Model (for normalization)
+class IngredientAlias(BaseModel):
+    alias: str
+    canonical_name: str
+
+# Ingredient Section Mapping Model
+class IngredientSection(BaseModel):
+    ingredient: str
+    section: str
 
 # SmartShop Integration
 class SmartShopPayload(BaseModel):
@@ -349,10 +363,13 @@ async def get_recipes(
     diet: Optional[str] = None,
     max_time: Optional[int] = None,
     difficulty: Optional[str] = None,
+    origin: Optional[str] = None,
+    meal_type: Optional[str] = None,
+    item_type: Optional[str] = None,
     limit: int = 50,
     skip: int = 0
 ):
-    """Get recipes with filters"""
+    """Get recipes with filters including new taxonomy"""
     query = {}
     
     if search:
@@ -375,6 +392,16 @@ async def get_recipes(
     
     if difficulty:
         query["difficulty"] = difficulty
+    
+    # New taxonomy filters
+    if origin:
+        query["origin"] = {"$regex": origin, "$options": "i"}
+    
+    if meal_type:
+        query["meal_type"] = {"$regex": meal_type, "$options": "i"}
+    
+    if item_type:
+        query["item_type"] = {"$regex": item_type, "$options": "i"}
     
     recipes = await db.recipes.find(query, {"_id": 0}).skip(skip).limit(limit).to_list(limit)
     total = await db.recipes.count_documents(query)
@@ -408,17 +435,24 @@ async def get_recipe(recipe_id: str):
 
 @api_router.get("/recipes/categories/list")
 async def get_categories():
-    """Get unique recipe categories"""
+    """Get unique recipe categories and taxonomy options"""
     categories = await db.recipes.distinct("category")
     cuisines = await db.recipes.distinct("cuisine")
     diets = await db.recipes.distinct("diet_tags")
     difficulties = await db.recipes.distinct("difficulty")
+    # New taxonomy fields
+    origins = await db.recipes.distinct("origin")
+    meal_types = await db.recipes.distinct("meal_type")
+    item_types = await db.recipes.distinct("item_type")
     
     return {
         "categories": categories,
         "cuisines": cuisines,
         "diets": diets,
-        "difficulties": difficulties
+        "difficulties": difficulties,
+        "origins": [o for o in origins if o],  # Filter out None values
+        "meal_types": [m for m in meal_types if m],
+        "item_types": [i for i in item_types if i]
     }
 
 # ==================== MEAL PLAN ENDPOINTS ====================
@@ -500,14 +534,179 @@ async def remove_from_meal_plan(meal_plan_id: str, user: User = Depends(get_curr
 # ==================== GROCERY LIST ENDPOINTS ====================
 
 STORE_SECTIONS = {
-    "produce": ["lettuce", "tomato", "onion", "garlic", "pepper", "carrot", "broccoli", "spinach", "cucumber", "celery", "mushroom", "zucchini", "potato", "avocado", "lemon", "lime", "apple", "banana", "orange", "berry", "grape", "melon"],
-    "meat": ["chicken", "beef", "pork", "turkey", "lamb", "bacon", "sausage", "ground", "steak", "fish", "salmon", "shrimp", "tuna"],
-    "dairy": ["milk", "cheese", "butter", "cream", "yogurt", "egg", "sour cream"],
-    "pantry": ["rice", "pasta", "flour", "sugar", "salt", "pepper", "oil", "vinegar", "sauce", "broth", "stock", "beans", "lentil", "spice", "herb"],
-    "frozen": ["frozen", "ice cream"],
-    "bakery": ["bread", "roll", "bun", "tortilla", "pita"],
-    "beverages": ["juice", "soda", "water", "coffee", "tea"]
+    "produce": ["lettuce", "tomato", "onion", "garlic", "pepper", "carrot", "broccoli", "spinach", "cucumber", "celery", "mushroom", "zucchini", "potato", "avocado", "lemon", "lime", "apple", "banana", "orange", "berry", "grape", "melon", "basil", "cilantro", "parsley", "thyme", "rosemary", "oregano", "ginger", "shallot", "scallion", "green onion", "kale", "cabbage", "cauliflower", "eggplant", "squash", "asparagus", "corn", "peas", "beans", "snap peas"],
+    "meat": ["chicken", "beef", "pork", "turkey", "lamb", "bacon", "sausage", "ground", "steak", "fish", "salmon", "shrimp", "tuna", "prosciutto", "ham", "duck", "veal", "ribs", "brisket", "meatball", "clam", "crab", "lobster", "scallop", "guanciale", "pancetta"],
+    "dairy": ["milk", "cheese", "butter", "cream", "yogurt", "egg", "sour cream", "mozzarella", "parmesan", "cheddar", "feta", "ricotta", "gruyere", "pecorino", "brie", "goat cheese", "cream cheese", "mascarpone", "half and half", "whipping cream", "cottage cheese"],
+    "pantry": ["rice", "pasta", "flour", "sugar", "salt", "pepper", "oil", "vinegar", "sauce", "broth", "stock", "beans", "lentil", "spice", "herb", "soy sauce", "fish sauce", "honey", "maple syrup", "molasses", "cornstarch", "baking powder", "baking soda", "yeast", "vanilla", "cocoa", "chocolate", "nut", "seed", "tahini", "hummus", "olive oil", "vegetable oil", "sesame oil", "coconut oil", "wine", "vodka", "breadcrumb", "panko", "cracker", "oat", "cereal", "granola", "canned", "tomato paste", "tomato sauce", "crushed tomato", "diced tomato", "chickpea", "black bean", "kidney bean", "curry", "garam masala", "cumin", "paprika", "turmeric", "cinnamon", "nutmeg", "clove", "allspice", "cayenne", "chili", "hot sauce", "mustard", "ketchup", "mayonnaise", "relish", "pickle", "olive", "caper", "sun-dried tomato", "artichoke", "anchovy", "pesto", "sriracha", "hoisin", "teriyaki", "worcestershire"],
+    "frozen": ["frozen", "ice cream", "sorbet", "frozen vegetable", "frozen fruit", "frozen pizza", "frozen dinner"],
+    "bakery": ["bread", "roll", "bun", "tortilla", "pita", "naan", "bagel", "croissant", "baguette", "ciabatta", "sourdough", "english muffin", "wrap", "flatbread", "crouton"],
+    "beverages": ["juice", "soda", "water", "coffee", "tea", "lemonade", "smoothie", "wine", "beer", "sparkling water", "coconut water", "almond milk", "oat milk", "soy milk"]
 }
+
+# Ingredient aliases for normalization
+INGREDIENT_ALIASES = {
+    "garlic cloves": "garlic",
+    "garlic clove": "garlic",
+    "minced garlic": "garlic",
+    "crushed garlic": "garlic",
+    "fresh garlic": "garlic",
+    "onions": "onion",
+    "yellow onion": "onion",
+    "white onion": "onion",
+    "red onions": "red onion",
+    "green onions": "green onion",
+    "scallions": "green onion",
+    "spring onions": "green onion",
+    "tomatoes": "tomato",
+    "roma tomato": "tomato",
+    "plum tomato": "tomato",
+    "cherry tomatoes": "cherry tomato",
+    "grape tomatoes": "cherry tomato",
+    "potatoes": "potato",
+    "russet potato": "potato",
+    "yukon gold potato": "potato",
+    "sweet potatoes": "sweet potato",
+    "carrots": "carrot",
+    "baby carrots": "carrot",
+    "bell peppers": "bell pepper",
+    "red bell pepper": "bell pepper",
+    "green bell pepper": "bell pepper",
+    "yellow bell pepper": "bell pepper",
+    "lemons": "lemon",
+    "lemon juice": "lemon",
+    "fresh lemon juice": "lemon",
+    "limes": "lime",
+    "lime juice": "lime",
+    "fresh lime juice": "lime",
+    "eggs": "egg",
+    "large eggs": "egg",
+    "large egg": "egg",
+    "whole egg": "egg",
+    "chicken breasts": "chicken breast",
+    "boneless chicken breast": "chicken breast",
+    "skinless chicken breast": "chicken breast",
+    "chicken thighs": "chicken thigh",
+    "boneless chicken thigh": "chicken thigh",
+    "ground beef": "ground beef",
+    "lean ground beef": "ground beef",
+    "minced beef": "ground beef",
+    "olive oil": "olive oil",
+    "extra virgin olive oil": "olive oil",
+    "evoo": "olive oil",
+    "unsalted butter": "butter",
+    "salted butter": "butter",
+    "fresh parsley": "parsley",
+    "flat leaf parsley": "parsley",
+    "italian parsley": "parsley",
+    "fresh cilantro": "cilantro",
+    "coriander leaves": "cilantro",
+    "fresh basil": "basil",
+    "thai basil": "thai basil",
+    "fresh thyme": "thyme",
+    "dried thyme": "thyme",
+    "fresh rosemary": "rosemary",
+    "dried rosemary": "rosemary",
+    "fresh oregano": "oregano",
+    "dried oregano": "oregano",
+    "fresh dill": "dill",
+    "dried dill": "dill",
+    "fresh ginger": "ginger",
+    "ginger root": "ginger",
+    "minced ginger": "ginger",
+    "ground ginger": "ginger powder",
+    "all-purpose flour": "flour",
+    "ap flour": "flour",
+    "plain flour": "flour",
+    "bread flour": "flour",
+    "whole wheat flour": "whole wheat flour",
+    "kosher salt": "salt",
+    "sea salt": "salt",
+    "table salt": "salt",
+    "black pepper": "pepper",
+    "ground black pepper": "pepper",
+    "freshly ground pepper": "pepper",
+    "white pepper": "white pepper",
+    "heavy cream": "heavy cream",
+    "heavy whipping cream": "heavy cream",
+    "whipping cream": "heavy cream",
+    "sour cream": "sour cream",
+    "light sour cream": "sour cream",
+    "greek yogurt": "yogurt",
+    "plain yogurt": "yogurt",
+    "parmesan cheese": "parmesan",
+    "parmigiano reggiano": "parmesan",
+    "grated parmesan": "parmesan",
+    "shredded parmesan": "parmesan",
+    "mozzarella cheese": "mozzarella",
+    "fresh mozzarella": "fresh mozzarella",
+    "shredded mozzarella": "mozzarella",
+    "cheddar cheese": "cheddar",
+    "sharp cheddar": "cheddar",
+    "shredded cheddar": "cheddar",
+    "feta cheese": "feta",
+    "crumbled feta": "feta",
+    "ricotta cheese": "ricotta",
+    "whole milk ricotta": "ricotta",
+    "pecorino romano": "pecorino",
+    "grated pecorino": "pecorino",
+    "gruyere cheese": "gruyere",
+    "shredded gruyere": "gruyere",
+    "vegetable broth": "vegetable broth",
+    "veggie broth": "vegetable broth",
+    "vegetable stock": "vegetable broth",
+    "chicken broth": "chicken broth",
+    "chicken stock": "chicken broth",
+    "beef broth": "beef broth",
+    "beef stock": "beef broth",
+    "low sodium broth": "broth",
+    "spaghetti": "spaghetti",
+    "spaghetti pasta": "spaghetti",
+    "penne pasta": "penne",
+    "fettuccine": "fettuccine",
+    "linguine": "linguine",
+    "angel hair pasta": "angel hair",
+    "lasagna noodles": "lasagna noodles",
+    "egg noodles": "egg noodles",
+    "white rice": "rice",
+    "long grain rice": "rice",
+    "jasmine rice": "jasmine rice",
+    "basmati rice": "basmati rice",
+    "brown rice": "brown rice",
+    "arborio rice": "arborio rice",
+    "soy sauce": "soy sauce",
+    "low sodium soy sauce": "soy sauce",
+    "tamari": "soy sauce",
+    "fish sauce": "fish sauce",
+    "oyster sauce": "oyster sauce",
+    "hoisin sauce": "hoisin sauce",
+    "sriracha": "sriracha",
+    "hot sauce": "hot sauce",
+    "tobasco": "hot sauce",
+    "franks hot sauce": "hot sauce",
+    "marinara sauce": "marinara",
+    "tomato sauce": "tomato sauce",
+    "canned tomatoes": "crushed tomatoes",
+    "crushed tomatoes": "crushed tomatoes",
+    "diced tomatoes": "diced tomatoes",
+    "canned diced tomatoes": "diced tomatoes",
+    "tomato paste": "tomato paste",
+    "sun-dried tomatoes": "sun-dried tomatoes",
+    "sundried tomatoes": "sun-dried tomatoes",
+    "coconut milk": "coconut milk",
+    "full fat coconut milk": "coconut milk",
+    "lite coconut milk": "coconut milk",
+    "coconut cream": "coconut cream",
+    "red wine": "red wine",
+    "dry red wine": "red wine",
+    "white wine": "white wine",
+    "dry white wine": "white wine",
+    "cooking wine": "white wine",
+}
+
+def normalize_ingredient(name: str) -> str:
+    """Normalize ingredient name using aliases"""
+    lower_name = name.lower().strip()
+    return INGREDIENT_ALIASES.get(lower_name, lower_name)
 
 def get_store_section(ingredient_name: str) -> str:
     """Determine store section for ingredient"""
@@ -589,19 +788,23 @@ async def generate_grocery_list(
         
         if recipe:
             for ing in recipe.get("ingredients", []):
-                key = ing["ingredient_name"].lower().strip()
+                # Normalize ingredient name using aliases
+                original_name = ing["ingredient_name"]
+                normalized_name = normalize_ingredient(original_name)
+                key = normalized_name.lower().strip()
                 
                 if key in ingredients_map:
                     if ingredients_map[key]["unit"] == ing["unit"]:
                         ingredients_map[key]["quantity"] += ing["quantity"]
                     else:
+                        # Different units - still add, let user decide
                         ingredients_map[key]["quantity"] += ing["quantity"]
                 else:
                     ingredients_map[key] = {
-                        "ingredient_name": ing["ingredient_name"],
+                        "ingredient_name": normalized_name.title(),
                         "quantity": ing["quantity"],
                         "unit": ing["unit"],
-                        "section": get_store_section(ing["ingredient_name"])
+                        "section": get_store_section(normalized_name)
                     }
     
     pantry_items = await db.pantry_items.find(
@@ -609,7 +812,8 @@ async def generate_grocery_list(
         {"_id": 0}
     ).to_list(1000)
     
-    pantry_names = {p["ingredient_name"].lower().strip() for p in pantry_items}
+    # Also normalize pantry items for comparison
+    pantry_names = {normalize_ingredient(p["ingredient_name"]).lower().strip() for p in pantry_items}
     
     grocery_items = []
     for key, ing in ingredients_map.items():
@@ -968,6 +1172,47 @@ async def get_substitutions(ingredient: str):
         return {"original": sub["original"], "substitutes": sub["substitutes"]}
     
     return {"original": ingredient, "substitutes": []}
+
+# ==================== INGREDIENT INTELLIGENCE ====================
+
+@api_router.get("/ingredients/normalize/{ingredient}")
+async def normalize_ingredient_endpoint(ingredient: str):
+    """Get normalized ingredient name"""
+    normalized = normalize_ingredient(ingredient)
+    section = get_store_section(normalized)
+    return {
+        "original": ingredient,
+        "normalized": normalized,
+        "section": section
+    }
+
+@api_router.get("/ingredients/sections")
+async def get_all_sections():
+    """Get all store sections with their keywords"""
+    return {
+        "sections": list(STORE_SECTIONS.keys()),
+        "section_icons": {
+            "produce": "🥬",
+            "meat": "🥩",
+            "dairy": "🧀",
+            "bakery": "🍞",
+            "pantry": "🥫",
+            "frozen": "🧊",
+            "beverages": "🥤",
+            "other": "📦"
+        }
+    }
+
+@api_router.get("/ingredients/aliases")
+async def get_ingredient_aliases():
+    """Get ingredient alias mappings for normalization"""
+    # Return grouped by canonical name
+    canonical_groups = {}
+    for alias, canonical in INGREDIENT_ALIASES.items():
+        if canonical not in canonical_groups:
+            canonical_groups[canonical] = []
+        canonical_groups[canonical].append(alias)
+    return {"aliases": canonical_groups}
 
 # ==================== HEALTH CHECK ====================
 

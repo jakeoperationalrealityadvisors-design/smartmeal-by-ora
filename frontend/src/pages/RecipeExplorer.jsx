@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../components/ui/select';
-import { Search, Clock, Users, Filter, X, ChefHat } from 'lucide-react';
+import { Search, Clock, Users, Filter, X, ChefHat, Globe, UtensilsCrossed } from 'lucide-react';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
@@ -23,8 +23,12 @@ const RecipeExplorer = () => {
   const [cuisine, setCuisine] = useState('');
   const [difficulty, setDifficulty] = useState('');
   const [maxTime, setMaxTime] = useState('');
+  const [mealType, setMealType] = useState('');
+  const [origin, setOrigin] = useState('');
   const [categories, setCategories] = useState([]);
   const [cuisines, setCuisines] = useState([]);
+  const [mealTypes, setMealTypes] = useState([]);
+  const [origins, setOrigins] = useState([]);
   const [total, setTotal] = useState(0);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -35,6 +39,8 @@ const RecipeExplorer = () => {
         const data = await res.json();
         setCategories(data.categories || []);
         setCuisines(data.cuisines || []);
+        setMealTypes(data.meal_types || []);
+        setOrigins(data.origins || []);
       }
     } catch (error) {
       console.error('Failed to fetch categories:', error);
@@ -50,6 +56,8 @@ const RecipeExplorer = () => {
       if (cuisine) params.append('cuisine', cuisine);
       if (difficulty) params.append('difficulty', difficulty);
       if (maxTime) params.append('max_time', maxTime);
+      if (mealType) params.append('meal_type', mealType);
+      if (origin) params.append('origin', origin);
 
       const res = await fetch(`${API}/recipes?${params.toString()}`, {
         credentials: 'include'
@@ -65,7 +73,7 @@ const RecipeExplorer = () => {
     } finally {
       setLoading(false);
     }
-  }, [search, category, cuisine, difficulty, maxTime]);
+  }, [search, category, cuisine, difficulty, maxTime, mealType, origin]);
 
   useEffect(() => {
     fetchCategories();
@@ -85,9 +93,11 @@ const RecipeExplorer = () => {
     setCuisine('');
     setDifficulty('');
     setMaxTime('');
+    setMealType('');
+    setOrigin('');
   };
 
-  const hasFilters = search || category || cuisine || difficulty || maxTime;
+  const hasFilters = search || category || cuisine || difficulty || maxTime || mealType || origin;
 
   return (
     <Layout>
@@ -135,7 +145,7 @@ const RecipeExplorer = () => {
           {/* Filter Panel */}
           {showFilters && (
             <div className="bg-white rounded-xl p-4 border animate-fade-in" data-testid="filters-panel">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 <Select value={category} onValueChange={setCategory}>
                   <SelectTrigger data-testid="category-filter">
                     <SelectValue placeholder="Category" />
@@ -154,6 +164,28 @@ const RecipeExplorer = () => {
                   <SelectContent>
                     {cuisines.map((c) => (
                       <SelectItem key={c} value={c}>{c}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <Select value={origin} onValueChange={setOrigin}>
+                  <SelectTrigger data-testid="origin-filter">
+                    <SelectValue placeholder="Origin" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {origins.map((o) => (
+                      <SelectItem key={o} value={o}>{o}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <Select value={mealType} onValueChange={setMealType}>
+                  <SelectTrigger data-testid="meal-type-filter">
+                    <SelectValue placeholder="Meal Type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {mealTypes.map((m) => (
+                      <SelectItem key={m} value={m}>{m}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -184,7 +216,7 @@ const RecipeExplorer = () => {
               </div>
 
               {hasFilters && (
-                <div className="mt-4 flex items-center gap-2">
+                <div className="mt-4 flex items-center gap-2 flex-wrap">
                   <span className="text-sm text-muted-foreground">Active filters:</span>
                   {search && (
                     <Badge variant="secondary" className="rounded-full">
@@ -210,6 +242,24 @@ const RecipeExplorer = () => {
                       </button>
                     </Badge>
                   )}
+                  {origin && (
+                    <Badge variant="secondary" className="rounded-full">
+                      <Globe className="w-3 h-3 mr-1" />
+                      {origin}
+                      <button onClick={() => setOrigin('')} className="ml-1">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </Badge>
+                  )}
+                  {mealType && (
+                    <Badge variant="secondary" className="rounded-full">
+                      <UtensilsCrossed className="w-3 h-3 mr-1" />
+                      {mealType}
+                      <button onClick={() => setMealType('')} className="ml-1">
+                        <X className="w-3 h-3" />
+                      </button>
+                    </Badge>
+                  )}
                   <Button
                     variant="ghost"
                     size="sm"
@@ -227,7 +277,18 @@ const RecipeExplorer = () => {
 
         {/* Quick Category Chips */}
         <div className="flex gap-2 overflow-x-auto pb-4 mb-6 scrollbar-hide">
-          {['chicken', 'pasta', 'vegetarian', 'soup', 'quick-meals', 'healthy', 'breakfast'].map((cat) => (
+          {['breakfast', 'lunch', 'dinner'].map((meal) => (
+            <button
+              key={meal}
+              onClick={() => setMealType(mealType === meal ? '' : meal)}
+              className={`filter-chip whitespace-nowrap ${mealType === meal ? 'active' : ''}`}
+              data-testid={`quick-filter-meal-${meal}`}
+            >
+              {meal.charAt(0).toUpperCase() + meal.slice(1)}
+            </button>
+          ))}
+          <div className="w-px bg-gray-200 mx-1" />
+          {['chicken', 'pasta', 'vegetarian', 'seafood', 'beef', 'dessert'].map((cat) => (
             <button
               key={cat}
               onClick={() => setCategory(category === cat ? '' : cat)}
@@ -284,13 +345,19 @@ const RecipeExplorer = () => {
                     </Badge>
                   </div>
                   <div className="p-4">
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
                       <Badge variant="outline" className="text-[#4A6C47] border-[#4A6C47]/30 text-xs">
                         {recipe.category}
                       </Badge>
                       <Badge variant="outline" className="text-xs">
                         {recipe.cuisine}
                       </Badge>
+                      {recipe.origin && (
+                        <Badge variant="secondary" className="text-xs">
+                          <Globe className="w-3 h-3 mr-1" />
+                          {recipe.origin}
+                        </Badge>
+                      )}
                     </div>
                     <h3 
                       className="font-semibold text-lg mb-2 line-clamp-1"

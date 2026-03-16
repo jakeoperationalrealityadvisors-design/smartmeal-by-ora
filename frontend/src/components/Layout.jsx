@@ -11,7 +11,8 @@ import {
   User,
   LogOut,
   Menu,
-  X
+  X,
+  Home
 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
@@ -24,7 +25,17 @@ import {
 } from './ui/dropdown-menu';
 import { useState } from 'react';
 
-const navItems = [
+// Main navigation items for bottom tab bar (mobile-first, thumb-friendly)
+const mobileNavItems = [
+  { path: '/dashboard', label: 'Home', icon: Home },
+  { path: '/recipes', label: 'Recipes', icon: ChefHat },
+  { path: '/meal-planner', label: 'Plan', icon: Calendar },
+  { path: '/grocery-list', label: 'Grocery', icon: ShoppingCart },
+  { path: '/account', label: 'Account', icon: User },
+];
+
+// Full navigation for desktop
+const desktopNavItems = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/recipes', label: 'Recipes', icon: ChefHat },
   { path: '/meal-planner', label: 'Meal Plan', icon: Calendar },
@@ -53,7 +64,7 @@ const Layout = ({ children }) => {
           </Link>
 
           <nav className="flex items-center gap-1">
-            {navItems.map((item) => {
+            {desktopNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;
               return (
@@ -107,8 +118,8 @@ const Layout = ({ children }) => {
         </div>
       </header>
 
-      {/* Mobile Header */}
-      <header className="md:hidden fixed top-0 left-0 right-0 z-50 glass border-b border-white/20">
+      {/* Mobile Header - Simplified for PWA */}
+      <header className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 safe-area-top">
         <div className="px-4 py-3 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
             <div className="w-8 h-8 bg-[#4A6C47] rounded-lg flex items-center justify-center">
@@ -128,26 +139,29 @@ const Layout = ({ children }) => {
           </Button>
         </div>
         
-        {/* Mobile Menu Dropdown */}
+        {/* Mobile Menu Dropdown - Secondary items */}
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 right-0 bg-white border-b shadow-lg py-2 animate-fade-in">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-3 ${
-                    isActive ? 'bg-[#4A6C47]/10 text-[#4A6C47]' : 'text-foreground'
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
+            <Link
+              to="/pantry"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-3 px-4 py-3 ${
+                location.pathname === '/pantry' ? 'bg-[#4A6C47]/10 text-[#4A6C47]' : 'text-foreground'
+              }`}
+            >
+              <Package className="w-5 h-5" />
+              <span>Pantry</span>
+            </Link>
+            <Link
+              to="/collections"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-3 px-4 py-3 ${
+                location.pathname === '/collections' ? 'bg-[#4A6C47]/10 text-[#4A6C47]' : 'text-foreground'
+              }`}
+            >
+              <BookmarkIcon className="w-5 h-5" />
+              <span>Collections</span>
+            </Link>
             <div className="border-t mt-2 pt-2 px-4">
               <Button 
                 variant="ghost" 
@@ -163,28 +177,32 @@ const Layout = ({ children }) => {
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="pt-20 md:pt-16 pb-24 md:pb-8">
+      {/* Main Content - Adjusted padding for mobile navigation */}
+      <main className="pt-16 md:pt-16 pb-24 md:pb-8">
         {children}
       </main>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t mobile-nav">
-        <div className="flex items-center justify-around py-2">
-          {navItems.slice(0, 5).map((item) => {
+      {/* Mobile Bottom Navigation - PWA-style thumb-first design */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 safe-area-bottom">
+        <div className="flex items-center justify-around py-2 px-1">
+          {mobileNavItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
             return (
               <Link
                 key={item.path}
                 to={item.path}
-                data-testid={`mobile-nav-${item.label.toLowerCase().replace(' ', '-')}`}
-                className={`flex flex-col items-center gap-1 px-3 py-2 ${
-                  isActive ? 'text-[#4A6C47]' : 'text-muted-foreground'
+                data-testid={`mobile-nav-${item.label.toLowerCase()}`}
+                className={`flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-2 px-2 rounded-xl transition-all ${
+                  isActive 
+                    ? 'text-[#4A6C47] bg-[#4A6C47]/10' 
+                    : 'text-gray-500 active:bg-gray-100'
                 }`}
               >
-                <Icon className="w-5 h-5" />
-                <span className="text-xs">{item.label}</span>
+                <Icon className={`w-6 h-6 ${isActive ? 'stroke-[2.5]' : ''}`} />
+                <span className={`text-[10px] font-medium ${isActive ? 'text-[#4A6C47]' : ''}`}>
+                  {item.label}
+                </span>
               </Link>
             );
           })}

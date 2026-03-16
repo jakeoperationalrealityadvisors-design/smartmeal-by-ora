@@ -2329,6 +2329,1405 @@ RECIPES = [
             {"ingredient_name": "vegetable oil", "quantity": 2, "unit": "tablespoons"},
             {"ingredient_name": "sesame oil", "quantity": 1, "unit": "teaspoon"}
         ]
+    },
+    # ========== ADDITIONAL RECIPES (92-180) ==========
+    # ========== BREAKFAST RECIPES ==========
+    {
+        "title": "Classic Pancakes",
+        "description": "Fluffy buttermilk pancakes with maple syrup",
+        "category": "breakfast",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Mix flour, sugar, baking powder, and salt",
+            "Whisk buttermilk, eggs, and melted butter",
+            "Combine wet and dry ingredients",
+            "Cook on griddle until bubbles form",
+            "Flip and cook until golden"
+        ],
+        "ingredients": [
+            {"ingredient_name": "flour", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "buttermilk", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"},
+            {"ingredient_name": "sugar", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "baking powder", "quantity": 2, "unit": "teaspoons"}
+        ]
+    },
+    {
+        "title": "Eggs Benedict",
+        "description": "Poached eggs on English muffins with hollandaise sauce",
+        "category": "breakfast",
+        "cuisine": "American",
+        "difficulty": "Hard",
+        "prep_time": 20,
+        "cook_time": 20,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Make hollandaise sauce with egg yolks and butter",
+            "Toast English muffins",
+            "Poach eggs in simmering water",
+            "Layer ham, eggs, and hollandaise on muffins"
+        ],
+        "ingredients": [
+            {"ingredient_name": "english muffins", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "eggs", "quantity": 8, "unit": "pieces"},
+            {"ingredient_name": "canadian bacon", "quantity": 8, "unit": "slices"},
+            {"ingredient_name": "butter", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "lemon juice", "quantity": 1, "unit": "tablespoon"},
+            {"ingredient_name": "egg yolks", "quantity": 3, "unit": "pieces"}
+        ]
+    },
+    {
+        "title": "French Toast",
+        "description": "Crispy on the outside, custardy on the inside",
+        "category": "breakfast",
+        "cuisine": "French",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Whisk eggs, milk, vanilla, and cinnamon",
+            "Dip bread slices in mixture",
+            "Cook on buttered griddle until golden",
+            "Serve with maple syrup"
+        ],
+        "ingredients": [
+            {"ingredient_name": "bread", "quantity": 8, "unit": "slices"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "milk", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "vanilla extract", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "cinnamon", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "butter", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Breakfast Burrito",
+        "description": "Loaded burrito with eggs, cheese, and bacon",
+        "category": "breakfast",
+        "cuisine": "Mexican",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Scramble eggs",
+            "Cook bacon until crispy",
+            "Warm tortillas",
+            "Fill with eggs, bacon, cheese, and salsa",
+            "Roll up tightly"
+        ],
+        "ingredients": [
+            {"ingredient_name": "flour tortillas", "quantity": 4, "unit": "large"},
+            {"ingredient_name": "eggs", "quantity": 8, "unit": "pieces"},
+            {"ingredient_name": "bacon", "quantity": 8, "unit": "strips"},
+            {"ingredient_name": "cheddar cheese", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "salsa", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Overnight Oats",
+        "description": "No-cook oats soaked overnight with fruit and nuts",
+        "category": "breakfast",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 0,
+        "servings": 2,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Mix oats with milk and yogurt",
+            "Add honey and vanilla",
+            "Refrigerate overnight",
+            "Top with fresh fruit and nuts"
+        ],
+        "ingredients": [
+            {"ingredient_name": "rolled oats", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "milk", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "yogurt", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "honey", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "berries", "quantity": 1, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Shakshuka",
+        "description": "Eggs poached in spiced tomato sauce",
+        "category": "breakfast",
+        "cuisine": "Middle Eastern",
+        "difficulty": "Medium",
+        "prep_time": 10,
+        "cook_time": 25,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Sauté onions and peppers",
+            "Add tomatoes and spices",
+            "Create wells and crack eggs into sauce",
+            "Cover and cook until eggs set",
+            "Serve with crusty bread"
+        ],
+        "ingredients": [
+            {"ingredient_name": "eggs", "quantity": 6, "unit": "pieces"},
+            {"ingredient_name": "crushed tomatoes", "quantity": 28, "unit": "oz"},
+            {"ingredient_name": "bell pepper", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "cumin", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "paprika", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "garlic", "quantity": 3, "unit": "cloves"}
+        ]
+    },
+    {
+        "title": "Avocado Egg Toast",
+        "description": "Smashed avocado toast topped with a fried egg",
+        "category": "breakfast",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 5,
+        "cook_time": 10,
+        "servings": 2,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Toast bread until golden",
+            "Mash avocado with salt and lime",
+            "Fry eggs sunny side up",
+            "Spread avocado on toast and top with egg",
+            "Season with red pepper flakes"
+        ],
+        "ingredients": [
+            {"ingredient_name": "bread", "quantity": 2, "unit": "slices"},
+            {"ingredient_name": "avocado", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "eggs", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "lime", "quantity": 0.5, "unit": "piece"},
+            {"ingredient_name": "red pepper flakes", "quantity": 0.25, "unit": "teaspoon"}
+        ]
+    },
+    {
+        "title": "Greek Yogurt Parfait",
+        "description": "Layers of yogurt, granola, and fresh berries",
+        "category": "breakfast",
+        "cuisine": "Greek",
+        "difficulty": "Easy",
+        "prep_time": 5,
+        "cook_time": 0,
+        "servings": 2,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Layer yogurt in glass",
+            "Add granola layer",
+            "Top with fresh berries",
+            "Drizzle with honey",
+            "Repeat layers"
+        ],
+        "ingredients": [
+            {"ingredient_name": "greek yogurt", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "granola", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "mixed berries", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "honey", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Breakfast Hash",
+        "description": "Crispy potatoes with peppers, onions, and eggs",
+        "category": "breakfast",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Dice potatoes and cook until crispy",
+            "Add peppers and onions",
+            "Season with paprika and herbs",
+            "Create wells and add eggs",
+            "Cover until eggs are set"
+        ],
+        "ingredients": [
+            {"ingredient_name": "potatoes", "quantity": 4, "unit": "medium"},
+            {"ingredient_name": "bell pepper", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "paprika", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "olive oil", "quantity": 3, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Banana Nut Muffins",
+        "description": "Moist muffins with ripe bananas and walnuts",
+        "category": "breakfast",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 12,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Mash ripe bananas",
+            "Mix with sugar, egg, and melted butter",
+            "Add flour and baking soda",
+            "Fold in walnuts",
+            "Bake until golden"
+        ],
+        "ingredients": [
+            {"ingredient_name": "bananas", "quantity": 3, "unit": "ripe"},
+            {"ingredient_name": "flour", "quantity": 1.5, "unit": "cups"},
+            {"ingredient_name": "sugar", "quantity": 0.75, "unit": "cups"},
+            {"ingredient_name": "egg", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "butter", "quantity": 0.33, "unit": "cups"},
+            {"ingredient_name": "walnuts", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    # ========== SEAFOOD RECIPES ==========
+    {
+        "title": "Garlic Butter Shrimp",
+        "description": "Succulent shrimp in garlic butter sauce",
+        "category": "seafood",
+        "cuisine": "Italian",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 10,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "keto"],
+        "instructions": [
+            "Melt butter in large skillet",
+            "Add garlic and cook until fragrant",
+            "Add shrimp and cook until pink",
+            "Squeeze lemon and add parsley",
+            "Serve immediately"
+        ],
+        "ingredients": [
+            {"ingredient_name": "shrimp", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"},
+            {"ingredient_name": "garlic", "quantity": 6, "unit": "cloves"},
+            {"ingredient_name": "lemon", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "parsley", "quantity": 0.25, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Fish and Chips",
+        "description": "Beer-battered fish with crispy fries",
+        "category": "seafood",
+        "cuisine": "British",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 30,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Make beer batter with flour and beer",
+            "Cut potatoes into chips and fry",
+            "Dip fish in batter",
+            "Fry until golden and crispy",
+            "Serve with tartar sauce"
+        ],
+        "ingredients": [
+            {"ingredient_name": "cod fillets", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "flour", "quantity": 1.5, "unit": "cups"},
+            {"ingredient_name": "beer", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "potatoes", "quantity": 4, "unit": "large"},
+            {"ingredient_name": "vegetable oil", "quantity": 4, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Seared Scallops",
+        "description": "Pan-seared scallops with brown butter",
+        "category": "seafood",
+        "cuisine": "French",
+        "difficulty": "Medium",
+        "prep_time": 10,
+        "cook_time": 10,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "keto"],
+        "instructions": [
+            "Pat scallops dry and season",
+            "Heat oil in cast iron until smoking",
+            "Sear scallops 2 minutes per side",
+            "Add butter and baste",
+            "Serve with brown butter"
+        ],
+        "ingredients": [
+            {"ingredient_name": "sea scallops", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "butter", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "olive oil", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "lemon", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "thyme", "quantity": 4, "unit": "sprigs"}
+        ]
+    },
+    {
+        "title": "Coconut Curry Shrimp",
+        "description": "Shrimp in creamy coconut curry sauce",
+        "category": "seafood",
+        "cuisine": "Thai",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 20,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Sauté garlic and ginger",
+            "Add curry paste and cook until fragrant",
+            "Pour in coconut milk",
+            "Add shrimp and simmer until cooked",
+            "Serve over rice"
+        ],
+        "ingredients": [
+            {"ingredient_name": "shrimp", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "coconut milk", "quantity": 14, "unit": "oz"},
+            {"ingredient_name": "red curry paste", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"},
+            {"ingredient_name": "ginger", "quantity": 1, "unit": "tablespoon"},
+            {"ingredient_name": "basil", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Grilled Swordfish",
+        "description": "Herb-marinated swordfish steaks",
+        "category": "seafood",
+        "cuisine": "Mediterranean",
+        "difficulty": "Easy",
+        "prep_time": 30,
+        "cook_time": 10,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "keto", "dairy-free"],
+        "instructions": [
+            "Marinate swordfish in olive oil and herbs",
+            "Preheat grill to high",
+            "Grill 4-5 minutes per side",
+            "Squeeze lemon and serve"
+        ],
+        "ingredients": [
+            {"ingredient_name": "swordfish steaks", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "olive oil", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "lemon", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "oregano", "quantity": 1, "unit": "tablespoon"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"}
+        ]
+    },
+    {
+        "title": "Tuna Poke Bowl",
+        "description": "Hawaiian-style raw tuna bowl with rice",
+        "category": "seafood",
+        "cuisine": "Japanese",
+        "difficulty": "Easy",
+        "prep_time": 20,
+        "cook_time": 0,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Cube fresh tuna",
+            "Marinate with soy sauce and sesame oil",
+            "Prepare sushi rice",
+            "Assemble bowls with tuna and toppings",
+            "Garnish with sesame seeds"
+        ],
+        "ingredients": [
+            {"ingredient_name": "sushi-grade tuna", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "sushi rice", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "soy sauce", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "sesame oil", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "avocado", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "cucumber", "quantity": 1, "unit": "medium"}
+        ]
+    },
+    {
+        "title": "Crab Cakes",
+        "description": "Golden pan-fried crab cakes with remoulade",
+        "category": "seafood",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Mix crab meat with breadcrumbs and seasonings",
+            "Form into patties and chill",
+            "Pan fry until golden on both sides",
+            "Serve with remoulade sauce"
+        ],
+        "ingredients": [
+            {"ingredient_name": "lump crab meat", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "breadcrumbs", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "mayonnaise", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "egg", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "dijon mustard", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "old bay seasoning", "quantity": 1, "unit": "teaspoon"}
+        ]
+    },
+    {
+        "title": "Miso Glazed Salmon",
+        "description": "Broiled salmon with sweet miso glaze",
+        "category": "seafood",
+        "cuisine": "Japanese",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Mix miso, mirin, and sugar",
+            "Coat salmon with glaze",
+            "Broil until caramelized",
+            "Garnish with green onions"
+        ],
+        "ingredients": [
+            {"ingredient_name": "salmon fillets", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "white miso paste", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "mirin", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "sugar", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "green onions", "quantity": 3, "unit": "stalks"}
+        ]
+    },
+    {
+        "title": "Seafood Paella",
+        "description": "Spanish rice dish with mixed seafood and saffron",
+        "category": "seafood",
+        "cuisine": "Spanish",
+        "difficulty": "Hard",
+        "prep_time": 30,
+        "cook_time": 45,
+        "servings": 6,
+        "diet_tags": ["gluten-free", "dairy-free"],
+        "instructions": [
+            "Toast saffron in warm broth",
+            "Sauté vegetables and rice",
+            "Add broth and simmer",
+            "Add seafood and cook until done",
+            "Let rest to form socarrat"
+        ],
+        "ingredients": [
+            {"ingredient_name": "arborio rice", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "shrimp", "quantity": 0.5, "unit": "lbs"},
+            {"ingredient_name": "mussels", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "clams", "quantity": 12, "unit": "pieces"},
+            {"ingredient_name": "chicken broth", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "saffron", "quantity": 1, "unit": "pinch"},
+            {"ingredient_name": "bell pepper", "quantity": 1, "unit": "large"}
+        ]
+    },
+    {
+        "title": "Lobster Rolls",
+        "description": "Maine-style lobster salad in buttered rolls",
+        "category": "seafood",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 10,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Cook and chop lobster meat",
+            "Mix with mayonnaise and celery",
+            "Toast split-top rolls in butter",
+            "Fill with lobster salad"
+        ],
+        "ingredients": [
+            {"ingredient_name": "lobster meat", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "mayonnaise", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "celery", "quantity": 2, "unit": "stalks"},
+            {"ingredient_name": "hot dog buns", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "butter", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "lemon juice", "quantity": 1, "unit": "tablespoon"}
+        ]
+    },
+    # ========== BEEF RECIPES ==========
+    {
+        "title": "Beef Bourguignon",
+        "description": "French braised beef in red wine sauce",
+        "category": "beef",
+        "cuisine": "French",
+        "difficulty": "Hard",
+        "prep_time": 30,
+        "cook_time": 180,
+        "servings": 6,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Brown beef cubes in batches",
+            "Sauté vegetables",
+            "Add wine and broth",
+            "Braise in oven for 3 hours",
+            "Add mushrooms and pearl onions"
+        ],
+        "ingredients": [
+            {"ingredient_name": "beef chuck", "quantity": 3, "unit": "lbs"},
+            {"ingredient_name": "red wine", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "beef broth", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "bacon", "quantity": 6, "unit": "strips"},
+            {"ingredient_name": "mushrooms", "quantity": 8, "unit": "oz"},
+            {"ingredient_name": "pearl onions", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "carrots", "quantity": 4, "unit": "medium"}
+        ]
+    },
+    {
+        "title": "Korean BBQ Beef",
+        "description": "Thinly sliced marinated beef (Bulgogi)",
+        "category": "beef",
+        "cuisine": "Korean",
+        "difficulty": "Easy",
+        "prep_time": 120,
+        "cook_time": 10,
+        "servings": 4,
+        "diet_tags": ["dairy-free"],
+        "instructions": [
+            "Slice beef very thin",
+            "Make marinade with soy sauce, pear, and sesame",
+            "Marinate for 2+ hours",
+            "Grill or pan fry quickly",
+            "Serve with rice and kimchi"
+        ],
+        "ingredients": [
+            {"ingredient_name": "ribeye steak", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "soy sauce", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "asian pear", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "sesame oil", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "garlic", "quantity": 6, "unit": "cloves"},
+            {"ingredient_name": "green onions", "quantity": 4, "unit": "stalks"}
+        ]
+    },
+    {
+        "title": "Beef Stroganoff",
+        "description": "Tender beef in creamy mushroom sauce",
+        "category": "beef",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 15,
+        "cook_time": 30,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Slice beef and season",
+            "Brown beef quickly and set aside",
+            "Sauté onions and mushrooms",
+            "Add broth and sour cream",
+            "Return beef and serve over noodles"
+        ],
+        "ingredients": [
+            {"ingredient_name": "sirloin steak", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "mushrooms", "quantity": 8, "unit": "oz"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "beef broth", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "sour cream", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "egg noodles", "quantity": 12, "unit": "oz"}
+        ]
+    },
+    {
+        "title": "Philly Cheesesteak",
+        "description": "Sliced steak with peppers and melted cheese",
+        "category": "beef",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Slice steak very thin",
+            "Sauté peppers and onions",
+            "Cook steak quickly on high heat",
+            "Melt cheese over steak",
+            "Serve on hoagie rolls"
+        ],
+        "ingredients": [
+            {"ingredient_name": "ribeye steak", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "hoagie rolls", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "provolone cheese", "quantity": 8, "unit": "slices"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "bell pepper", "quantity": 1, "unit": "large"}
+        ]
+    },
+    {
+        "title": "Grilled Ribeye Steak",
+        "description": "Perfectly grilled steak with herb butter",
+        "category": "beef",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 30,
+        "cook_time": 15,
+        "servings": 2,
+        "diet_tags": ["gluten-free", "keto"],
+        "instructions": [
+            "Bring steak to room temperature",
+            "Season generously with salt and pepper",
+            "Grill to desired doneness",
+            "Rest for 5 minutes",
+            "Top with herb butter"
+        ],
+        "ingredients": [
+            {"ingredient_name": "ribeye steak", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"},
+            {"ingredient_name": "fresh rosemary", "quantity": 2, "unit": "sprigs"},
+            {"ingredient_name": "garlic", "quantity": 2, "unit": "cloves"},
+            {"ingredient_name": "salt", "quantity": 2, "unit": "teaspoons"}
+        ]
+    },
+    {
+        "title": "Beef Enchiladas",
+        "description": "Rolled tortillas with seasoned beef and red sauce",
+        "category": "beef",
+        "cuisine": "Mexican",
+        "difficulty": "Medium",
+        "prep_time": 25,
+        "cook_time": 30,
+        "servings": 6,
+        "diet_tags": [],
+        "instructions": [
+            "Brown ground beef with onions",
+            "Season with cumin and chili powder",
+            "Roll in tortillas with cheese",
+            "Cover with enchilada sauce",
+            "Bake until bubbly"
+        ],
+        "ingredients": [
+            {"ingredient_name": "ground beef", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "flour tortillas", "quantity": 8, "unit": "pieces"},
+            {"ingredient_name": "enchilada sauce", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "cheddar cheese", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "medium"},
+            {"ingredient_name": "cumin", "quantity": 1, "unit": "tablespoon"}
+        ]
+    },
+    {
+        "title": "Mongolian Beef",
+        "description": "Sweet and savory stir-fried beef",
+        "category": "beef",
+        "cuisine": "Chinese",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["dairy-free"],
+        "instructions": [
+            "Slice flank steak thin",
+            "Coat in cornstarch and fry until crispy",
+            "Make sauce with soy sauce and brown sugar",
+            "Toss beef in sauce",
+            "Garnish with green onions"
+        ],
+        "ingredients": [
+            {"ingredient_name": "flank steak", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "soy sauce", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "brown sugar", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "cornstarch", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "garlic", "quantity": 4, "unit": "cloves"},
+            {"ingredient_name": "green onions", "quantity": 6, "unit": "stalks"}
+        ]
+    },
+    {
+        "title": "Beef Fajitas",
+        "description": "Sizzling strips of beef with peppers and onions",
+        "category": "beef",
+        "cuisine": "Mexican",
+        "difficulty": "Easy",
+        "prep_time": 30,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Marinate sliced steak in lime and spices",
+            "Slice peppers and onions",
+            "Cook steak over high heat",
+            "Sauté vegetables",
+            "Serve with warm tortillas"
+        ],
+        "ingredients": [
+            {"ingredient_name": "skirt steak", "quantity": 1.5, "unit": "lbs"},
+            {"ingredient_name": "bell peppers", "quantity": 3, "unit": "pieces"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "lime", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "cumin", "quantity": 1, "unit": "tablespoon"},
+            {"ingredient_name": "flour tortillas", "quantity": 8, "unit": "pieces"}
+        ]
+    },
+    {
+        "title": "Swedish Meatballs",
+        "description": "Tender meatballs in creamy gravy",
+        "category": "beef",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 30,
+        "servings": 4,
+        "diet_tags": [],
+        "instructions": [
+            "Mix ground beef and pork with breadcrumbs",
+            "Form into small meatballs",
+            "Brown meatballs in skillet",
+            "Make creamy gravy",
+            "Simmer meatballs in gravy"
+        ],
+        "ingredients": [
+            {"ingredient_name": "ground beef", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "ground pork", "quantity": 0.5, "unit": "lb"},
+            {"ingredient_name": "breadcrumbs", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "heavy cream", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "beef broth", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "egg", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Braised Short Ribs",
+        "description": "Fall-off-the-bone beef short ribs",
+        "category": "beef",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 180,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Season and sear short ribs",
+            "Sauté mirepoix vegetables",
+            "Add wine and broth",
+            "Braise in oven for 3 hours",
+            "Reduce sauce and serve"
+        ],
+        "ingredients": [
+            {"ingredient_name": "beef short ribs", "quantity": 4, "unit": "lbs"},
+            {"ingredient_name": "red wine", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "beef broth", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "carrots", "quantity": 3, "unit": "medium"},
+            {"ingredient_name": "celery", "quantity": 3, "unit": "stalks"},
+            {"ingredient_name": "onion", "quantity": 1, "unit": "large"}
+        ]
+    },
+    # ========== DESSERT RECIPES ==========
+    {
+        "title": "Chocolate Chip Cookies",
+        "description": "Chewy cookies with melty chocolate chips",
+        "category": "dessert",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 12,
+        "servings": 24,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Cream butter and sugars",
+            "Add eggs and vanilla",
+            "Mix in flour and baking soda",
+            "Fold in chocolate chips",
+            "Bake until edges are golden"
+        ],
+        "ingredients": [
+            {"ingredient_name": "butter", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "sugar", "quantity": 0.75, "unit": "cups"},
+            {"ingredient_name": "brown sugar", "quantity": 0.75, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "flour", "quantity": 2.25, "unit": "cups"},
+            {"ingredient_name": "chocolate chips", "quantity": 2, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Tiramisu",
+        "description": "Italian coffee-flavored layered dessert",
+        "category": "dessert",
+        "cuisine": "Italian",
+        "difficulty": "Medium",
+        "prep_time": 30,
+        "cook_time": 0,
+        "servings": 8,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Mix mascarpone with sugar and egg yolks",
+            "Whip cream and fold in",
+            "Dip ladyfingers in espresso",
+            "Layer cream and cookies",
+            "Dust with cocoa powder and chill"
+        ],
+        "ingredients": [
+            {"ingredient_name": "mascarpone cheese", "quantity": 16, "unit": "oz"},
+            {"ingredient_name": "ladyfinger cookies", "quantity": 24, "unit": "pieces"},
+            {"ingredient_name": "espresso", "quantity": 1.5, "unit": "cups"},
+            {"ingredient_name": "egg yolks", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "sugar", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "cocoa powder", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Apple Pie",
+        "description": "Classic double-crust apple pie with cinnamon",
+        "category": "dessert",
+        "cuisine": "American",
+        "difficulty": "Hard",
+        "prep_time": 45,
+        "cook_time": 55,
+        "servings": 8,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Make pie crust from scratch",
+            "Slice apples and toss with sugar and spices",
+            "Fill bottom crust with apples",
+            "Add top crust and crimp edges",
+            "Bake until golden and bubbly"
+        ],
+        "ingredients": [
+            {"ingredient_name": "apples", "quantity": 6, "unit": "large"},
+            {"ingredient_name": "sugar", "quantity": 0.75, "unit": "cups"},
+            {"ingredient_name": "flour", "quantity": 2.5, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "cinnamon", "quantity": 2, "unit": "teaspoons"},
+            {"ingredient_name": "lemon juice", "quantity": 1, "unit": "tablespoon"}
+        ]
+    },
+    {
+        "title": "Crème Brûlée",
+        "description": "Creamy custard with caramelized sugar top",
+        "category": "dessert",
+        "cuisine": "French",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 45,
+        "servings": 6,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Heat cream with vanilla bean",
+            "Whisk egg yolks with sugar",
+            "Temper cream into yolks",
+            "Bake in water bath",
+            "Torch sugar to caramelize"
+        ],
+        "ingredients": [
+            {"ingredient_name": "heavy cream", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "egg yolks", "quantity": 5, "unit": "pieces"},
+            {"ingredient_name": "sugar", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "vanilla bean", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Brownies",
+        "description": "Fudgy chocolate brownies",
+        "category": "dessert",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 30,
+        "servings": 16,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Melt butter and chocolate together",
+            "Whisk in sugar and eggs",
+            "Add flour and cocoa powder",
+            "Pour into pan and bake",
+            "Cool before cutting"
+        ],
+        "ingredients": [
+            {"ingredient_name": "butter", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "sugar", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "cocoa powder", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "flour", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "chocolate chips", "quantity": 1, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Panna Cotta",
+        "description": "Italian cream dessert with berry sauce",
+        "category": "dessert",
+        "cuisine": "Italian",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 5,
+        "servings": 6,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Bloom gelatin in cold water",
+            "Heat cream with sugar and vanilla",
+            "Stir in gelatin until dissolved",
+            "Pour into molds and chill",
+            "Serve with berry sauce"
+        ],
+        "ingredients": [
+            {"ingredient_name": "heavy cream", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "sugar", "quantity": 0.33, "unit": "cups"},
+            {"ingredient_name": "vanilla extract", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "gelatin", "quantity": 2, "unit": "teaspoons"},
+            {"ingredient_name": "mixed berries", "quantity": 2, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Lemon Bars",
+        "description": "Tangy lemon curd on buttery shortbread",
+        "category": "dessert",
+        "cuisine": "American",
+        "difficulty": "Medium",
+        "prep_time": 20,
+        "cook_time": 45,
+        "servings": 16,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Make shortbread crust and par-bake",
+            "Whisk eggs, sugar, and lemon juice",
+            "Pour over crust",
+            "Bake until set",
+            "Dust with powdered sugar"
+        ],
+        "ingredients": [
+            {"ingredient_name": "butter", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "flour", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "sugar", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "lemon juice", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "powdered sugar", "quantity": 0.25, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Cheesecake",
+        "description": "Creamy New York style cheesecake",
+        "category": "dessert",
+        "cuisine": "American",
+        "difficulty": "Hard",
+        "prep_time": 30,
+        "cook_time": 75,
+        "servings": 12,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Make graham cracker crust",
+            "Beat cream cheese until smooth",
+            "Add sugar, eggs, and sour cream",
+            "Bake in water bath",
+            "Cool slowly to prevent cracks"
+        ],
+        "ingredients": [
+            {"ingredient_name": "cream cheese", "quantity": 32, "unit": "oz"},
+            {"ingredient_name": "sugar", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "sour cream", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "graham crackers", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Banana Pudding",
+        "description": "Southern layered pudding with vanilla wafers",
+        "category": "dessert",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 20,
+        "cook_time": 0,
+        "servings": 10,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Make vanilla pudding",
+            "Layer vanilla wafers",
+            "Add sliced bananas",
+            "Top with pudding",
+            "Repeat and chill"
+        ],
+        "ingredients": [
+            {"ingredient_name": "vanilla pudding mix", "quantity": 2, "unit": "boxes"},
+            {"ingredient_name": "milk", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "bananas", "quantity": 4, "unit": "medium"},
+            {"ingredient_name": "vanilla wafers", "quantity": 1, "unit": "box"},
+            {"ingredient_name": "whipped cream", "quantity": 2, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Churros",
+        "description": "Fried dough sticks coated in cinnamon sugar",
+        "category": "dessert",
+        "cuisine": "Spanish",
+        "difficulty": "Medium",
+        "prep_time": 15,
+        "cook_time": 20,
+        "servings": 12,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Make choux pastry dough",
+            "Pipe strips into hot oil",
+            "Fry until golden",
+            "Roll in cinnamon sugar",
+            "Serve with chocolate sauce"
+        ],
+        "ingredients": [
+            {"ingredient_name": "flour", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "eggs", "quantity": 3, "unit": "pieces"},
+            {"ingredient_name": "sugar", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "cinnamon", "quantity": 2, "unit": "teaspoons"},
+            {"ingredient_name": "vegetable oil", "quantity": 4, "unit": "cups"}
+        ]
+    },
+    # ========== SALAD RECIPES ==========
+    {
+        "title": "Caesar Salad",
+        "description": "Classic romaine salad with Caesar dressing",
+        "category": "salad",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 0,
+        "servings": 4,
+        "diet_tags": ["gluten-free"],
+        "instructions": [
+            "Chop romaine lettuce",
+            "Make Caesar dressing",
+            "Toss lettuce with dressing",
+            "Top with croutons and parmesan"
+        ],
+        "ingredients": [
+            {"ingredient_name": "romaine lettuce", "quantity": 2, "unit": "heads"},
+            {"ingredient_name": "parmesan cheese", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "croutons", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "caesar dressing", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "lemon", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Cobb Salad",
+        "description": "Hearty salad with chicken, bacon, and blue cheese",
+        "category": "salad",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 20,
+        "cook_time": 15,
+        "servings": 4,
+        "diet_tags": ["gluten-free", "keto"],
+        "instructions": [
+            "Grill and slice chicken",
+            "Cook bacon until crispy",
+            "Hard boil eggs",
+            "Arrange toppings in rows on lettuce",
+            "Serve with ranch dressing"
+        ],
+        "ingredients": [
+            {"ingredient_name": "mixed greens", "quantity": 8, "unit": "cups"},
+            {"ingredient_name": "chicken breast", "quantity": 2, "unit": "pieces"},
+            {"ingredient_name": "bacon", "quantity": 6, "unit": "strips"},
+            {"ingredient_name": "eggs", "quantity": 4, "unit": "pieces"},
+            {"ingredient_name": "blue cheese", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "avocado", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "cherry tomatoes", "quantity": 1, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Asian Sesame Salad",
+        "description": "Crunchy salad with sesame ginger dressing",
+        "category": "salad",
+        "cuisine": "Asian",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 0,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "vegan"],
+        "instructions": [
+            "Shred cabbage and carrots",
+            "Make sesame ginger dressing",
+            "Toss vegetables with dressing",
+            "Top with crispy wontons and sesame seeds"
+        ],
+        "ingredients": [
+            {"ingredient_name": "napa cabbage", "quantity": 1, "unit": "head"},
+            {"ingredient_name": "carrots", "quantity": 2, "unit": "medium"},
+            {"ingredient_name": "edamame", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "sesame seeds", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "rice vinegar", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "sesame oil", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Quinoa Power Bowl",
+        "description": "Protein-packed quinoa with roasted vegetables",
+        "category": "salad",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "vegan", "gluten-free"],
+        "instructions": [
+            "Cook quinoa according to package",
+            "Roast sweet potato and chickpeas",
+            "Assemble bowls with greens",
+            "Top with tahini dressing"
+        ],
+        "ingredients": [
+            {"ingredient_name": "quinoa", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "sweet potato", "quantity": 1, "unit": "large"},
+            {"ingredient_name": "chickpeas", "quantity": 15, "unit": "oz"},
+            {"ingredient_name": "kale", "quantity": 4, "unit": "cups"},
+            {"ingredient_name": "tahini", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "lemon juice", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Waldorf Salad",
+        "description": "Classic salad with apples, grapes, and walnuts",
+        "category": "salad",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 0,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Dice apples and celery",
+            "Halve grapes",
+            "Mix with mayonnaise and lemon",
+            "Add walnuts and serve on lettuce"
+        ],
+        "ingredients": [
+            {"ingredient_name": "apples", "quantity": 2, "unit": "medium"},
+            {"ingredient_name": "celery", "quantity": 2, "unit": "stalks"},
+            {"ingredient_name": "grapes", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "walnuts", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "mayonnaise", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "lemon juice", "quantity": 1, "unit": "tablespoon"}
+        ]
+    },
+    # ========== SIDES RECIPES ==========
+    {
+        "title": "Garlic Mashed Potatoes",
+        "description": "Creamy potatoes with roasted garlic",
+        "category": "sides",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 6,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Boil potatoes until tender",
+            "Roast garlic until soft",
+            "Mash potatoes with butter and cream",
+            "Mix in roasted garlic",
+            "Season to taste"
+        ],
+        "ingredients": [
+            {"ingredient_name": "potatoes", "quantity": 3, "unit": "lbs"},
+            {"ingredient_name": "butter", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "heavy cream", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "garlic", "quantity": 1, "unit": "head"},
+            {"ingredient_name": "salt", "quantity": 1, "unit": "teaspoon"}
+        ]
+    },
+    {
+        "title": "Roasted Brussels Sprouts",
+        "description": "Crispy sprouts with balsamic glaze",
+        "category": "sides",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 25,
+        "servings": 4,
+        "diet_tags": ["vegetarian", "vegan", "gluten-free"],
+        "instructions": [
+            "Halve brussels sprouts",
+            "Toss with olive oil and salt",
+            "Roast at high heat until crispy",
+            "Drizzle with balsamic glaze"
+        ],
+        "ingredients": [
+            {"ingredient_name": "brussels sprouts", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "olive oil", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "balsamic vinegar", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "salt", "quantity": 0.5, "unit": "teaspoon"}
+        ]
+    },
+    {
+        "title": "Cornbread",
+        "description": "Sweet Southern-style cornbread",
+        "category": "sides",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 25,
+        "servings": 9,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Mix cornmeal, flour, and sugar",
+            "Add eggs, milk, and melted butter",
+            "Pour into greased pan",
+            "Bake until golden"
+        ],
+        "ingredients": [
+            {"ingredient_name": "cornmeal", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "flour", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "sugar", "quantity": 0.33, "unit": "cups"},
+            {"ingredient_name": "egg", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "milk", "quantity": 1, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 0.33, "unit": "cups"}
+        ]
+    },
+    {
+        "title": "Coleslaw",
+        "description": "Creamy cabbage slaw",
+        "category": "sides",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 0,
+        "servings": 8,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Shred cabbage and carrots",
+            "Mix mayonnaise, vinegar, and sugar",
+            "Toss vegetables with dressing",
+            "Chill before serving"
+        ],
+        "ingredients": [
+            {"ingredient_name": "cabbage", "quantity": 1, "unit": "head"},
+            {"ingredient_name": "carrots", "quantity": 2, "unit": "medium"},
+            {"ingredient_name": "mayonnaise", "quantity": 0.75, "unit": "cups"},
+            {"ingredient_name": "apple cider vinegar", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "sugar", "quantity": 2, "unit": "tablespoons"}
+        ]
+    },
+    {
+        "title": "Mac and Cheese",
+        "description": "Creamy baked macaroni and cheese",
+        "category": "sides",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 30,
+        "servings": 8,
+        "diet_tags": ["vegetarian"],
+        "instructions": [
+            "Cook macaroni until al dente",
+            "Make cheese sauce with butter and milk",
+            "Mix pasta with cheese sauce",
+            "Top with breadcrumbs",
+            "Bake until golden"
+        ],
+        "ingredients": [
+            {"ingredient_name": "elbow macaroni", "quantity": 1, "unit": "lb"},
+            {"ingredient_name": "cheddar cheese", "quantity": 3, "unit": "cups"},
+            {"ingredient_name": "milk", "quantity": 2, "unit": "cups"},
+            {"ingredient_name": "butter", "quantity": 4, "unit": "tablespoons"},
+            {"ingredient_name": "flour", "quantity": 3, "unit": "tablespoons"},
+            {"ingredient_name": "breadcrumbs", "quantity": 0.5, "unit": "cups"}
+        ]
+    },
+    # ========== SNACK/APPETIZER RECIPES ==========
+    {
+        "title": "Guacamole",
+        "description": "Fresh avocado dip with lime and cilantro",
+        "category": "appetizer",
+        "cuisine": "Mexican",
+        "difficulty": "Easy",
+        "prep_time": 10,
+        "cook_time": 0,
+        "servings": 6,
+        "diet_tags": ["vegetarian", "vegan", "gluten-free"],
+        "instructions": [
+            "Mash ripe avocados",
+            "Add lime juice, cilantro, and onion",
+            "Season with salt and cumin",
+            "Serve with tortilla chips"
+        ],
+        "ingredients": [
+            {"ingredient_name": "avocados", "quantity": 3, "unit": "ripe"},
+            {"ingredient_name": "lime", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "cilantro", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "red onion", "quantity": 0.25, "unit": "medium"},
+            {"ingredient_name": "jalapeno", "quantity": 1, "unit": "piece"}
+        ]
+    },
+    {
+        "title": "Spinach Artichoke Dip",
+        "description": "Hot and creamy party dip",
+        "category": "appetizer",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 25,
+        "servings": 10,
+        "diet_tags": ["vegetarian", "gluten-free"],
+        "instructions": [
+            "Mix cream cheese, sour cream, and mayo",
+            "Add spinach and artichokes",
+            "Stir in parmesan and garlic",
+            "Bake until bubbly"
+        ],
+        "ingredients": [
+            {"ingredient_name": "cream cheese", "quantity": 8, "unit": "oz"},
+            {"ingredient_name": "spinach", "quantity": 10, "unit": "oz"},
+            {"ingredient_name": "artichoke hearts", "quantity": 14, "unit": "oz"},
+            {"ingredient_name": "parmesan cheese", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "sour cream", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "garlic", "quantity": 3, "unit": "cloves"}
+        ]
+    },
+    {
+        "title": "Bruschetta",
+        "description": "Toasted bread with fresh tomato topping",
+        "category": "appetizer",
+        "cuisine": "Italian",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 5,
+        "servings": 8,
+        "diet_tags": ["vegetarian", "vegan"],
+        "instructions": [
+            "Dice tomatoes and mix with basil",
+            "Add garlic and olive oil",
+            "Toast baguette slices",
+            "Top with tomato mixture"
+        ],
+        "ingredients": [
+            {"ingredient_name": "tomatoes", "quantity": 4, "unit": "medium"},
+            {"ingredient_name": "fresh basil", "quantity": 0.5, "unit": "cups"},
+            {"ingredient_name": "baguette", "quantity": 1, "unit": "piece"},
+            {"ingredient_name": "garlic", "quantity": 2, "unit": "cloves"},
+            {"ingredient_name": "olive oil", "quantity": 0.25, "unit": "cups"},
+            {"ingredient_name": "balsamic vinegar", "quantity": 1, "unit": "tablespoon"}
+        ]
+    },
+    {
+        "title": "Deviled Eggs",
+        "description": "Classic stuffed egg appetizer",
+        "category": "appetizer",
+        "cuisine": "American",
+        "difficulty": "Easy",
+        "prep_time": 20,
+        "cook_time": 12,
+        "servings": 12,
+        "diet_tags": ["vegetarian", "gluten-free", "keto"],
+        "instructions": [
+            "Hard boil eggs and cool",
+            "Halve eggs and remove yolks",
+            "Mix yolks with mayo and mustard",
+            "Pipe filling into egg whites",
+            "Sprinkle with paprika"
+        ],
+        "ingredients": [
+            {"ingredient_name": "eggs", "quantity": 12, "unit": "pieces"},
+            {"ingredient_name": "mayonnaise", "quantity": 0.33, "unit": "cups"},
+            {"ingredient_name": "dijon mustard", "quantity": 1, "unit": "teaspoon"},
+            {"ingredient_name": "paprika", "quantity": 0.5, "unit": "teaspoon"}
+        ]
+    },
+    {
+        "title": "Caprese Skewers",
+        "description": "Fresh mozzarella and tomato on sticks",
+        "category": "appetizer",
+        "cuisine": "Italian",
+        "difficulty": "Easy",
+        "prep_time": 15,
+        "cook_time": 0,
+        "servings": 12,
+        "diet_tags": ["vegetarian", "gluten-free", "keto"],
+        "instructions": [
+            "Thread mozzarella balls on skewers",
+            "Add cherry tomatoes and basil",
+            "Drizzle with olive oil and balsamic",
+            "Season with salt and pepper"
+        ],
+        "ingredients": [
+            {"ingredient_name": "mozzarella balls", "quantity": 12, "unit": "oz"},
+            {"ingredient_name": "cherry tomatoes", "quantity": 1, "unit": "pint"},
+            {"ingredient_name": "fresh basil", "quantity": 24, "unit": "leaves"},
+            {"ingredient_name": "olive oil", "quantity": 2, "unit": "tablespoons"},
+            {"ingredient_name": "balsamic glaze", "quantity": 2, "unit": "tablespoons"}
+        ]
     }
 ]
 
@@ -2344,8 +3743,70 @@ async def seed_recipes():
     await db.ingredient_substitutions.insert_many(SUBSTITUTIONS)
     print(f"Inserted {len(SUBSTITUTIONS)} ingredient substitutions")
     
+    # Taxonomy mappings based on category/cuisine
+    category_to_item_type = {
+        "chicken": "main course",
+        "pasta": "main course",
+        "vegetarian": "main course",
+        "soup": "main course",
+        "quick-meals": "main course",
+        "family-dinner": "main course",
+        "beef": "main course",
+        "seafood": "main course",
+        "breakfast": "breakfast",
+        "dessert": "dessert",
+        "budget": "main course",
+        "salad": "side dish",
+        "sides": "side dish",
+        "appetizer": "appetizer",
+        "snack": "snack"
+    }
+    
+    category_to_meal_type = {
+        "chicken": "dinner",
+        "pasta": "dinner",
+        "vegetarian": "dinner",
+        "soup": "lunch",
+        "quick-meals": "lunch",
+        "family-dinner": "dinner",
+        "beef": "dinner",
+        "seafood": "dinner",
+        "breakfast": "breakfast",
+        "dessert": "dessert",
+        "budget": "dinner",
+        "salad": "lunch",
+        "sides": "dinner",
+        "appetizer": "dinner",
+        "snack": "snack"
+    }
+    
+    cuisine_to_origin = {
+        "American": "North American",
+        "Italian": "European",
+        "Italian-American": "North American",
+        "Chinese": "Asian",
+        "Thai": "Asian",
+        "Indian": "Asian",
+        "Mexican": "Latin American",
+        "Japanese": "Asian",
+        "Greek": "European",
+        "French": "European",
+        "Mediterranean": "Mediterranean",
+        "Middle Eastern": "Middle Eastern",
+        "Korean": "Asian",
+        "Vietnamese": "Asian",
+        "Spanish": "European",
+        "British": "European",
+        "Asian": "Asian",
+        "Asian-American": "Asian",
+        "Various": "Global"
+    }
+    
     # Process and insert recipes
     for i, recipe in enumerate(RECIPES):
+        category = recipe.get("category", "other")
+        cuisine = recipe.get("cuisine", "Various")
+        
         recipe_doc = {
             "recipe_id": f"recipe_{uuid.uuid4().hex[:12]}",
             "title": recipe["title"],
@@ -2355,8 +3816,12 @@ async def seed_recipes():
             "cook_time": recipe["cook_time"],
             "servings": recipe["servings"],
             "difficulty": recipe["difficulty"],
-            "category": recipe["category"],
-            "cuisine": recipe["cuisine"],
+            "category": category,
+            "cuisine": cuisine,
+            # New taxonomy fields
+            "origin": cuisine_to_origin.get(cuisine, "Global"),
+            "meal_type": category_to_meal_type.get(category, "dinner"),
+            "item_type": category_to_item_type.get(category, "main course"),
             "diet_tags": recipe.get("diet_tags", []),
             "instructions": recipe["instructions"],
             "ingredients": recipe["ingredients"],
@@ -2370,6 +3835,9 @@ async def seed_recipes():
     await db.recipes.create_index("recipe_id", unique=True)
     await db.recipes.create_index("category")
     await db.recipes.create_index("cuisine")
+    await db.recipes.create_index("origin")
+    await db.recipes.create_index("meal_type")
+    await db.recipes.create_index("item_type")
     await db.recipes.create_index([("title", "text"), ("description", "text")])
     
     print("Database seeding complete!")
